@@ -3211,8 +3211,8 @@ window.__ModuleLoader__.load({
                 h(Field, { label: t('fieldDesc') }, h('input', { className: 'pan-input', value: newForm.description, onChange: (e) => setNewForm(f => ({ ...f, description: e.target.value })) })),
                 h('div', { className: 'pan-grid2' },
                   h(Field, { label: t('fieldExtension') }, h('select', { className: 'pan-select', value: newForm.extension, onChange: (e) => setNewForm(f => ({ ...f, extension: e.target.value })) },
-                    (extensions.length > 0 ? extensions : [{ id: 'generic', name: '通用平面标注' }]).map(ex =>
-                      h('option', { key: ex.id, value: ex.id }, `${ex.name}（${ex.id}）`),
+                    (extensions.length > 0 ? extensions : [{ id: 'generic', name: '通用平面标注', base: true }]).map(ex =>
+                      h('option', { key: ex.id, value: ex.id }, ex.base ? `${ex.name}（基础模板）` : `${ex.name}（模板 ${ex.id}）`),
                     ),
                   )),
                   h(Field, { label: t('fieldBg') }, h('div', { className: 'pan-row' },
@@ -3374,7 +3374,7 @@ window.__ModuleLoader__.load({
             h(Field, { label: t('boardTitle') }, h('input', { className: 'pan-input', style: { width: '200px' }, value: board.title ?? '', onChange: (e) => commitBoard((b) => { b.title = e.target.value }, { undoable: false }) })),
             h(Field, { label: t('boardDesc') }, h('input', { className: 'pan-input', style: { width: '280px' }, value: board.description ?? '', onChange: (e) => commitBoard((b) => { b.description = e.target.value }, { undoable: false }) })),
             h(Field, { label: t('boardExtension') }, h('select', { className: 'pan-select', style: { width: '200px' }, value: board.extension ?? '', onChange: (e) => commitBoard((b) => { b.extension = e.target.value }, { undoable: false }) },
-              (extensions.length > 0 ? extensions : [{ id: board.extension, name: board.extension }]).map(ex => h('option', { key: ex.id, value: ex.id }, `${ex.name}（${ex.id}）`)),
+              (extensions.length > 0 ? extensions : [{ id: board.extension, name: board.extension }]).map(ex => h('option', { key: ex.id, value: ex.id }, ex.base ? `${ex.name}（基础模板）` : `${ex.name}（${ex.id}）`)),
             )),
             h(Field, { label: t('boardWidth') }, h('input', { className: 'pan-input', style: { width: '90px' }, type: 'number', value: board.canvas.width, onChange: (e) => { const n = Number(e.target.value); if (Number.isFinite(n) && n > 0) commitBoard((b) => { b.canvas.width = round2(n) }, { undoable: false }) } })),
             h(Field, { label: t('boardHeight') }, h('input', { className: 'pan-input', style: { width: '90px' }, type: 'number', value: board.canvas.height, onChange: (e) => { const n = Number(e.target.value); if (Number.isFinite(n) && n > 0) commitBoard((b) => { b.canvas.height = round2(n) }, { undoable: false }) } })),

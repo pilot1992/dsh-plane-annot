@@ -31,7 +31,6 @@ export function apply(ctx, rawConfig) {
   const rootDir = resolveRootDir(config)
   const store = new PlaneAnnotStore({
     rootDir,
-    builtinExtDir: path.join(packageRoot(), 'extensions'),
     logger,
   })
 

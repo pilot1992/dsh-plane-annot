@@ -1,8 +1,8 @@
 {
   "name": "dsh-plane-annot",
-  "version": "2.1.0",
+  "version": "3.0.0",
   "private": false,
-  "description": "General-purpose, AI-readable 2D plane annotation board for DeepSeek Harness: background image underlay, regions/lines/points with descriptions, extensible category schemas, sub-region (nested) annotations, timeline regions, per-annotation offset indicators, free-meaning arrow links, a force-directed arrow graph page, and portable .zip bundles with a built-in agent reading guide.",
+  "description": "General-purpose, AI-readable 2D plane annotation board for DeepSeek Harness: background image underlay, regions/lines/points with descriptions, fixed base template + extensible templates, sub-region (nested) annotations, timeline regions, per-annotation offset indicators, free-meaning arrow links, a force-directed arrow graph page, and portable .zip bundles with a built-in agent reading guide.",
   "type": "module",
   "main": "./index.js",
   "exports": {
@@ -15,7 +15,6 @@
     "index.js",
     "lib",
     "client.js",
-    "extensions",
     "locale/*.json",
     "icon.svg",
     "cordis.patch.yml",

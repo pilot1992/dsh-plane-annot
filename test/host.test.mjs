@@ -31,6 +31,23 @@ check('generic route direction options', gen.merged.categoriesById.route.fields.
 check('generic timeline_zone role + fields', gen.merged.categoriesById.timeline_zone.role === 'timeline_region' && gen.merged.categoriesById.timeline_zone.fields.some(f => f.key === 'scene'))
 check('generic extra categories', ['area', 'oval', 'line', 'note'].every(id => gen.merged.categoriesById[id] !== undefined))
 check('generic grid 16px', gen.merged.grid.cellWidth === 16 && gen.merged.grid.cellHeight === 16 && gen.merged.grid.label === '格')
+check('base template is marked fixed', exts[0].base === true && exts[0].source === 'base' && gen.merged.categories.length === 8)
+// templates extend the fixed base template automatically, and can only append fields to base categories
+const bareAdd = store.addExtension({ id: 'bare-template', name: '裸模板', extends: null, categories: [
+  { id: 'monster', name: '怪物', defaultShape: 'point', fields: [{ key: 'hp', label: '血量', type: 'number', default: 10, min: 1, max: 999 }] },
+  { id: 'point', name: '被改名', glyph: 'X', fields: [{ key: 'danger', label: '危险', type: 'boolean', default: false }] },
+] })
+const bareRes = store.resolveExtensionFor(null, 'bare-template')
+check('template without extends still includes fixed base 8 categories', bareAdd.ok && bareRes.ok && bareRes.merged.chain.join('>') === 'generic>bare-template' && ['region', 'area', 'oval', 'route', 'line', 'point', 'note', 'timeline_zone', 'monster'].every(id => bareRes.merged.categoriesById[id] !== undefined), bareRes.errors.join(';'))
+const barePoint = bareRes.merged.categoriesById.point
+check('base category metadata + fields cannot be replaced, only extended', barePoint.name === '点位' && barePoint.glyph === '●' && barePoint.fields.some(f => f.key === 'note') && barePoint.fields.some(f => f.key === 'danger'), JSON.stringify({ name: barePoint.name, fields: barePoint.fields.map(f => f.key) }))
+const genericOverwrite = store.addExtension({ id: 'generic', name: '篡改基础模板', categories: [] })
+check('generic base template cannot be overwritten or deleted', genericOverwrite.ok === false && genericOverwrite.errors.join(';').includes('基础模板'), JSON.stringify(genericOverwrite.errors))
+fs.mkdirSync(path.join(tmpRoot, 'extensions'), { recursive: true })
+fs.writeFileSync(path.join(tmpRoot, 'extensions', 'generic.json'), JSON.stringify({ id: 'generic', name: '手写覆盖', categories: [] }))
+const genAfter = store.resolveExtensionFor(null, 'generic')
+check('hand-written generic template file is ignored (base stays fixed)', genAfter.ok && genAfter.merged.name === '通用平面标注' && genAfter.merged.categories.length === 8 && genAfter.merged.categoriesById.timeline_zone !== undefined)
+fs.rmSync(path.join(tmpRoot, 'extensions', 'generic.json'), { force: true })
 
 // 2) create project + background image
 const png = Buffer.from(
@@ -81,6 +98,36 @@ const planeTool = tools[0]
 async function run(args) { return planeTool.execute(args, {}) }
 const v = await run({ action: 'validate', project: 'test-board' })
 check('validate passes', v.ok === true && v.message.includes('校验通过'), v.message)
+
+// template vs instance: choosing a template creates a blank instance with a template snapshot
+const packAdd = store.addExtension({ id: 'creature-pack', name: '怪物模板', extends: 'generic', categories: [
+  { id: 'creature', name: '怪物', color: '#ef5350', glyph: '☠', defaultShape: 'point', fields: [
+    { key: 'hp', label: '血量', type: 'number', default: 10, min: 1, max: 999, required: true },
+    { key: 'kind', label: '类型', type: 'select', default: 'slime', options: [{ value: 'slime', label: '史莱姆' }, { value: 'dragon', label: '龙' }] },
+  ] },
+] })
+const packRes = store.resolveExtensionFor(null, 'creature-pack')
+check('template adds categories on fixed base template', packAdd.ok && packRes.ok && packRes.merged.chain.join('>') === 'generic>creature-pack' && packRes.merged.categoriesById.creature !== undefined && packRes.merged.categoriesById.region !== undefined, packRes.errors.join(';'))
+const instA = store.createProject({ project: 'inst-a', title: '怪物模板实例', extension: 'creature-pack', width: 320, height: 240 })
+check('choosing a template creates a blank instance with snapshot', instA.ok && store.loadBoard('inst-a').annotations.length === 0 && fs.existsSync(path.join(tmpRoot, 'inst-a', 'extensions', 'creature-pack.json')), JSON.stringify(instA.error ?? ''))
+const instAExt = store.extensionForBoard('inst-a', store.loadBoard('inst-a'))
+const instAAnn = await run({ action: 'add_annotation', project: 'inst-a', annotation: { category: 'creature', shape: { kind: 'point', x: 40, y: 50 }, title: '史莱姆', props: { hp: 8, kind: 'slime' } } })
+check('instance uses template categories (base + creature)', instAExt.ok && instAExt.merged.categoriesById.creature !== undefined && instAAnn.ok && instAAnn.annotation.props.hp === 8, JSON.stringify(instAAnn.errors ?? instAAnn.message).slice(0, 160))
+// modify the template in the template library: existing instance keeps its snapshot, new instance gets the new template
+const packReplace = store.addExtension({ id: 'creature-pack', name: '植物模板', extends: 'generic', categories: [
+  { id: 'plant', name: '植物', color: '#66bb6a', glyph: '✿', defaultShape: 'point', fields: [{ key: 'species', label: '种类', type: 'text', default: '' }] },
+] })
+const instAExt2 = store.extensionForBoard('inst-a', store.loadBoard('inst-a'))
+const instB = store.createProject({ project: 'inst-b', title: '植物模板实例', extension: 'creature-pack', width: 320, height: 240 })
+const instBExt = instB.ok ? store.extensionForBoard('inst-b', store.loadBoard('inst-b')) : { ok: false, merged: { categoriesById: {} } }
+check('existing instance keeps snapshot; new instance uses updated template', packReplace.ok && instAExt2.ok && instAExt2.merged.categoriesById.creature !== undefined && instAExt2.merged.categoriesById.plant === undefined && instBExt.ok && instBExt.merged.categoriesById.plant !== undefined && instBExt.merged.categoriesById.creature === undefined)
+// delete the template from the library: existing instance still validates; creating a new instance with it fails clearly
+fs.rmSync(path.join(tmpRoot, 'extensions', 'creature-pack.json'), { force: true })
+const instAExt3 = store.extensionForBoard('inst-a', store.loadBoard('inst-a'))
+const instAValid = await run({ action: 'validate', project: 'inst-a' })
+const instCFail = store.createProject({ project: 'inst-c', title: '缺失模板', extension: 'creature-pack', width: 100, height: 100 })
+check('deleting template library entry breaks neither existing instance nor its validation', instAExt3.ok && instAExt3.merged.categoriesById.creature !== undefined && instAValid.ok === true, instAValid.message.slice(0, 140))
+check('new instance with deleted template fails clearly', instCFail.ok === false && instCFail.error.includes('扩展模板不可用'), String(instCFail.error))
 
 // 5) tools read/write
 const lp = await run({ action: 'list_projects' })
@@ -567,7 +614,7 @@ const cuAnn = cuCreate.ok ? store.addAnnotation('custom-ext-board', { category: 
 check('custom-extension board created', cuCreate.ok && cuAnn.ok)
 const cuExport = bundleLib.exportBundleBuffer(store, 'custom-ext-board')
 const cuNames = zipLib.readZip(cuExport.buffer).map(e => e.name)
-check('bundle includes portable custom extension', cuExport.ok && cuNames.some(n => n.endsWith('extensions/bundle-my-ext.json')), cuNames.join(','))
+check('bundle includes portable custom extension', cuExport.ok && cuNames.some(n => n.endsWith('extensions/my-ext.json')) && !cuNames.some(n => n.includes('bundle-my-ext')), cuNames.join(','))
 const otherRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'plane-annot-import-'))
 const otherStore = new PlaneAnnotStore({ rootDir: otherRoot })
 const cuImport = bundleLib.importBundleBuffer(otherStore, cuExport.buffer, { project: 'portable' })

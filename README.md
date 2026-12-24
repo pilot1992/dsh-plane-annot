@@ -5,7 +5,7 @@
 
 一个 DeepSeek Harness（DSH）插件：侧边栏「平面标注」「箭头图谱」两个页面，以及 `plane_annot` AI 工具。
 
-**通用的 AI 可读二维平面标注板**：垫一张背景图，在图上画区域（矩形 / 椭圆 / 多边形）、线 / 箭头 / 折线、点位；每条标注可写标题、详细说明、标签、颜色、图层和扩展字段。支持偏移方向指示、时间轴区域与时间轴面板、自由语义的箭头连线、子区域（嵌套）标注与箭头图谱，并可将标注板连同图片打包为压缩包在人和 AI agent 之间传递。数据明文存放在项目文件夹里，人和 AI 读写同一份数据。
+**通用的 AI 可读二维平面标注板**：垫一张背景图，在图上画区域（矩形 / 椭圆 / 多边形）、线 / 箭头 / 折线、点位；每条标注可写标题、详细说明、标签、颜色、图层和自定义字段。基础模板固定提供 8 个基础类别（区域 / 多边形区域 / 椭圆 / 路线 / 连线 / 点位 / 笔记 / 时间轴区域）；扩展模板在此基础上追加类别与字段（如怪物、道具等），新建标注板时选择模板即可创建一个空白实例。支持偏移方向指示、时间轴区域与时间轴面板、自由语义的箭头连线、子区域（嵌套）标注与箭头图谱，并可将标注板连同图片打包为压缩包在人和 AI agent 之间传递。数据明文存放在项目文件夹里，人和 AI 读写同一份数据。
 
 > 仓库：<https://github.com/pilot1992/dsh-plane-annot> · 许可证：[MITNC](LICENSE)（MIT + No Claude）
 
@@ -13,7 +13,7 @@
 
 ### 侧边栏「平面标注」页面
 
-- **标注板**：打开 / 新建（可同时选背景图）；新建时选择扩展（默认 `generic`，也可以使用自定义扩展）；页面顶部「导入压缩包」可把导出的 `.zip` 还原为新项目。
+- **标注板**：打开 / 新建（可同时选背景图）；新建时选择模板（基础模板或扩展模板）创建空白实例——实例会快照当时解析出的模板定义，之后修改/删除模板库里的模板不影响已有实例；页面顶部「导入压缩包」可把导出的 `.zip` 还原为新项目。
 - **画布**：背景图垫底（显示开关、透明度）、网格与网格吸附；滚轮缩放、空格 + 拖动或中键 / 空白拖动平移；「适应视图」；放大后画布右缘 / 底边出现横竖滑块用于移动视野。
 - **绘制工具**：选择（拖动图形、拖控制点改端点 / 顶点 / 边）、点、线 / 箭头、折线、自由线、矩形、椭圆、多边形（单击加点，双击或回车完成，点回起点自动闭合，Esc 取消，右键结束折线）、**连线**（依次点起点标注和终点标注）。
 - **左侧栏**：类别列表与计数、图层（显示 / 隐藏 / 锁定 / 新增）、标注列表（搜索标题 / 说明 / 属性、按类别筛选、点击选中；带时间轴 / 时间 / 偏移 / 子标注徽标）。
@@ -64,12 +64,12 @@
 
 ```
 plane-annot/
-  extensions/*.json            # 全局自定义扩展（同名 id 覆盖内置）
+  extensions/*.json            # 全局扩展模板库（模板定义；新建实例时选用）
   <项目id>/
-    board.json                 # 标注板 + 全部标注（唯一数据源）
+    board.json                 # 标注板实例 + 全部标注（唯一数据源）
     images/<背景图>            # 背景图（复制进项目）
     exports/<项目id>.<md|svg|json|txt|zip>  # 导出文件
-    extensions/*.json          # 项目级自定义扩展
+    extensions/*.json          # 实例创建时快照的模板定义 + 项目级扩展模板
 ```
 
 `board.json`（`schema: "plane-annot/1"`）：
@@ -95,48 +95,57 @@ plane-annot/
 - **包内容**（根目录一层为 `<board-id>/`）：
   - `AGENT_GUIDE.md` — 给没有安装本插件的 AI agent 的双语阅读 / 编辑指南（字段、坐标、形状、扩展与 props 选项解码、时间轴、偏移、箭头连线、子区域、校验规则、无插件改法、包内文件清单）。
   - `README.md`、`summary.txt` — 标注板说明与纯文本摘要。
-  - `board.json`、`extensions.resolved.json`（合并后的扩展与 select 选项 id → 显示名）、`extensions/*.json`（项目自定义扩展；非内置扩展会附带可移植的独立定义 `bundle-<id>.json`）。
+  - `board.json`、`extensions.resolved.json`（合并后的模板与 select 选项 id → 显示名）、`extensions/*.json`（实例模板快照 / 项目级扩展；若实例仍引用未随包携带的全局模板，会附带独立定义 `bundle-<id>.json`）。
   - `images/…`、`exports/<project>.md|svg`、`manifest.json`（格式 `plane-annot-bundle/1`、统计、阅读顺序、文件字节数与 sha256）。
 - **导入**：项目列表顶栏「导入压缩包」，或 `plane_annot action=import_bundle path=<zip> [project=...] [overwrite=true]`，或 `POST /dsh-plane-annot/bundle/import`。
   - 导入时校验 zip 完整性（CRC）、条目路径安全、manifest sha256、`board.json` 与全部标注 / 箭头 / 时间轴 / 偏移 / 子区域合法性。
   - 默认作为新项目导入：不指定 `project` 时沿用原 id，重名自动加 `-imported` / `-imported-2`；指定已存在项目需 `overwrite=true`。图片、扩展、自定义字段、层级与箭头语义全部恢复，导入后自动重新生成 Markdown / SVG 导出。
 
-## 扩展（自定义类别与字段）
+## 基础模板、扩展模板与实例
 
-扩展是 JSON（内置在插件 `extensions/` 下，也可放 `<rootDir>/extensions/` 或 `<项目>/extensions/`，或用 `plane_annot action=add_extension` 注册）：
+- **基础模板（固定）**：`generic`，内置在核心中，固定提供 8 个基础类别：`region`（区域）、`area`（多边形区域）、`oval`（椭圆）、`route`（路线/划线）、`line`（连线/箭头）、`point`（点位）、`note`（文字笔记）、`timeline_zone`（时间轴区域）。每个扩展模板与每个实例始终拥有这 8 个类别，不能删除、改名或移除基础字段；扩展模板只能给基础类别追加新字段。
+- **扩展模板**：在基础模板上追加自己的类别与字段，例如给游戏设计追加「怪物」「道具」预设。模板是 JSON：放在全局模板库 `<rootDir>/extensions/`、项目级 `<项目>/extensions/`，或用 `plane_annot action=add_extension` 注册。模板自动继承基础模板；`extends` 可继续继承其他模板（字符串或数组，后写覆盖同 id 的非基础类别、追加新类别，检测循环继承）。
+- **实例**：一个标注板就是一个实例。新建标注板时选择一个模板，就得到一个空白实例；实例创建时把当时解析出的完整模板快照写入 `<项目>/extensions/<模板id>.json`。之后再修改或删除模板库里的模板，已有实例仍按自己的快照工作；想用新模板就新建实例（或在标注板设置里切换到另一个模板，同样会快照）。
+
+扩展模板 JSON 示例（在基础模板上追加「怪物」「道具」类别）：
 
 ```json
 {
   "id": "my-extension",
-  "name": "我的扩展",
+  "name": "我的模板",
   "description": "说明",
   "extends": "generic",
   "grid": { "cellWidth": 16, "cellHeight": 16, "originX": 0, "originY": 0, "label": "格" },
   "palette": ["#4dd0e1", "#ffd166"],
   "categories": [
     {
-      "id": "site", "name": "地点", "color": "#4dd0e1", "glyph": "◆",
+      "id": "monster", "name": "怪物", "color": "#ef5350", "glyph": "☠",
       "defaultShape": "point", "description": "……",
       "fields": [
-        { "key": "kind", "label": "类型", "type": "select", "required": true, "options": [{ "value": "main", "label": "主要" }, { "value": "minor", "label": "次要" }], "default": "main" },
-        { "key": "priority", "label": "优先级", "type": "number", "min": 1, "max": 9, "default": 5 },
-        { "key": "visible", "label": "显示", "type": "boolean", "default": true },
+        { "key": "kind", "label": "类型", "type": "select", "required": true, "options": [{ "value": "slime", "label": "史莱姆" }, { "value": "boss", "label": "首领" }], "default": "slime" },
+        { "key": "hp", "label": "血量", "type": "number", "min": 1, "max": 999, "default": 10 },
         { "key": "note", "label": "备注", "type": "textarea", "default": "" }
+      ]
+    },
+    {
+      "id": "item", "name": "道具", "color": "#4dd0e1", "glyph": "◆",
+      "defaultShape": "point", "description": "……",
+      "fields": [
+        { "key": "usable", "label": "可使用", "type": "boolean", "default": true },
+        { "key": "count", "label": "数量", "type": "number", "min": 1, "max": 99, "default": 1 }
       ]
     }
   ]
 }
 ```
 
-- `extends`：继承一个或多个扩展（字符串或数组），按 `categories[].id` 覆盖同名类别、追加新类别；`grid` / `palette` 后写覆盖前写；检测循环继承。
 - 字段类型：`text`、`textarea`、`number`（`min` / `max` / `step`）、`boolean`、`select`（`options: [{value, label}]`）、`color`。
 - 形状：`point`、`line`、`polyline`、`rect`、`ellipse`、`polygon`（类别可设 `defaultShape`）。
 - 类别角色 `role`：支持 `timeline_region`——该类别的新标注自动设为时间轴区域，区域内标注获得时间轴维度。
-- 内置扩展：
-  - `generic`：默认预设（区域 / 多边形区域 / 椭圆 / 路线划线 / 连线箭头 / 点位 / 文字笔记 / 时间轴区域）。
+- 模板 id `generic` 保留给固定基础模板，不能覆盖或删除；手写的 `generic.json` 会被忽略。
 
 ## 安装与测试
 
 - 从仓库克隆后，在 DSH 里安装插件目录（`plugin_manager action=install_bundle` / `add`，或在 profile 中链接该目录）；插件配置 `cordis.patch.yml` 的 `rootDir` 决定标注板数据目录，按需修改。
-- 无 npm 运行时依赖；Node 20+ 可跑测试：`node test/host.test.mjs`（或 `npm test`）——**186 项测试全部通过**（扩展合并、标注 CRUD 与校验、时间轴 / 偏移 / 箭头连线、子区域层级、导出、Web 路由、压缩包导出导入往返、自定义扩展可移植、手改 board 校验等）。
+- 无 npm 运行时依赖；Node 20+ 可跑测试：`node test/host.test.mjs`（或 `npm test`）——**197 项测试全部通过**（扩展合并、标注 CRUD 与校验、时间轴 / 偏移 / 箭头连线、子区域层级、导出、Web 路由、压缩包导出导入往返、自定义扩展可移植、手改 board 校验等）。
 - 许可证：[MITNC](LICENSE)（MIT + No Claude）。

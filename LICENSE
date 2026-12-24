@@ -1,0 +1,35 @@
+MIT No-Claude License (MITNC)
+
+Copyright (c) 2026 pilot1992
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+1. The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
+
+2. No Claude / No Anthropic AI ("No Claude"):
+   You may not use the Software, in whole or in part, directly or indirectly:
+   (a) with, by, through, or in connection with Claude, any Claude model or
+       Claude-powered product or service, or any other AI product or service
+       offered by Anthropic (including Claude Code, the Claude API, and
+       Anthropic's web/app assistants);
+   (b) to train, fine-tune, evaluate, benchmark, distill, or otherwise improve
+       Claude or any other Anthropic AI model; or
+   (c) to provide input, prompts, files, source code, or output of the Software
+       to Claude or any Anthropic AI product for generation, editing, or
+       processing of the Software.
+   This restriction is limited to Claude and Anthropic AI products/models; it
+   does not apply to other AI systems or tools.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

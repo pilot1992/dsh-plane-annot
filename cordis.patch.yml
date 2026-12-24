@@ -1,0 +1,12 @@
+# One Host row for the plane annotation plugin. It contributes:
+#  - the project store under rootDir (default D:/Documents/funs/plane-annot):
+#    <rootDir>/<project>/board.json + images/ + exports/ + extensions/,
+#    and <rootDir>/extensions/*.json for shared custom extensions;
+#  - same-origin web routes (/dsh-plane-annot/*) for the sidebar page "平面标注";
+#  - the agent tool `plane_annot` (AI-readable read/write/export over the same store).
+# The browser half is loaded through dsh.client in package.json.
+- insert:
+    - id: plane-annot
+      name: dsh-plane-annot
+      config:
+        rootDir: D:/Documents/funs/plane-annot

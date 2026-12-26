@@ -183,9 +183,9 @@ window.__ModuleLoader__.load({
       timelineAutoDone: 'Timeline auto-scheduled',
       timelineCollapse: 'Collapse',
       timelineExpand: 'Expand',
-      timelineEmpty: 'Hint: select a rect / ellipse / polygon region annotation and tick "Timeline region" in the inspector — annotations inside it gain a time dimension (e.g. cutscene / storyboard design).',
+      timelineEmpty: 'No timelines yet. Create one with "+ New timeline", then select and reference only the annotations you want (with notes).',
       timelineNoTimed: '{n} annotation(s) have no time yet — use "Auto schedule" or drag them in',
-      timelineNoItems: 'No annotations inside this region yet — put annotations in it to build the timeline',
+      timelineNoItems: 'No annotations referenced yet — select an annotation and use "+ Reference selected", or right-click an annotation.',
       timelineUntimed: 'No time yet',
       timelineDragHint: 'Drag the bar to change start; drag its right edge to change duration',
       toolLink: 'Link',
@@ -238,8 +238,94 @@ window.__ModuleLoader__.load({
       parentRegionTop: 'Top level (no parent)',
       movedToScope: 'Moved to the selected parent region',
       toastDeletedWithKids: 'Deleted annotation (and {n} child annotations)',
-      timelineEmptyInScope: 'This level has no timeline region yet: draw a region here and tick "Timeline region" (or use the timeline_zone category), then annotations inside it can be scheduled.',
+      timelineEmptyInScope: 'No timelines yet. Create one with "+ New timeline", then select and reference only the annotations you want (with notes).',
       triggerGraph: 'Arrow graph',
+      timelineNew: '+ New timeline',
+      timelineTitlePlaceholder: 'Timeline title',
+      timelineDescPlaceholder: 'Timeline description (optional)',
+      timelineDelete: 'Delete timeline',
+      timelineDeleteConfirm: 'Delete this timeline? (annotations are kept)',
+      timelineRegionLink: 'Linked region (visual hint only)',
+      timelineRegionNone: 'No linked region',
+      timelineRefsSection: 'Timeline references',
+      timelineRefsNone: 'No timeline references this annotation yet',
+      timelineNotePlaceholder: 'Note for this timeline entry',
+      timelineAddSelected: '+ Reference selected',
+      timelineAddSelectedHint: 'Select an annotation first, then add it to this timeline',
+      timelineAddToTimeline: 'Reference in timeline',
+      timelineRemoveRef: 'Remove reference',
+      timelineItemsTitle: 'Referenced annotations & notes ({n})',
+      timelineAdded: 'Referenced in timeline',
+      timelineRemoved: 'Removed from timeline',
+      timelineCreated: 'Timeline created',
+      timelineDeleted: 'Timeline deleted',
+      refSection: 'Referenced boards',
+      refHint: 'Reference other boards so an agent knows which board to read before modifying this one.',
+      refNone: 'No referenced boards yet',
+      refTargetLabel: 'Board to reference',
+      refTargetNone: '(no other boards)',
+      refNotePlaceholder: 'Reference note (e.g. follow its naming/timeline style)',
+      refAdd: 'Add reference',
+      refDelete: 'Remove reference',
+      refOpen: 'Open board',
+      refAdded: 'Reference added',
+      refRemoved: 'Reference removed',
+      refExist: 'That board is already referenced',
+      codeCopy: 'Copy code',
+      codeCopyFull: 'Copy full ID',
+      codeCopied: 'Copied code {code}',
+      idCopied: 'Copied full ID: {id}',
+      copyFailed: 'Copy failed',
+      contextLinkSource: 'Set as arrow source (points to another)',
+      contextLinkTarget: 'Set as arrow target (another points here)',
+      contextEnterSubregion: 'Enter sub-region',
+      contextAddTimeline: 'Reference in timeline "{title}"',
+      contextNewTimeline: 'New timeline with this annotation',
+      contextAddWaypoint: 'Add bend point here (split into two)',
+      contextRemoveWaypoint: 'Remove this bend point',
+      contextPaste: 'Paste annotation',
+      contextCopy: 'Copy annotation',
+      contextCut: 'Cut annotation',
+      contextDelete: 'Delete annotation',
+      linkPickEnd: 'Click another annotation as the target → points to "{title}"',
+      linkPickStart: 'Click another annotation as the source → it points to "{title}"',
+      linkPickSame: 'Pick a different annotation',
+      linkPickCancelled: 'Link picking cancelled',
+      linkPhysical: 'Physical arrow (drawn on map, segmented)',
+      linkPhysicalHint: 'Off: only shown in the arrow graph/list. On: drawn on the map; right-click a segment on the canvas to add a bend point.',
+      linkWaypointsHint: '{n} bend point(s): right-click a link segment to add one; right-click a bend point to remove it; drag a bend point when the link is selected.',
+      linkClearWaypoints: 'Clear bend points',
+      linkTargetSearchPlaceholder: 'Search annotation (code / title / id)',
+      linkTargetSelected: 'Selected target: {name}',
+      linkTargetPickSearch: 'Pick target annotation',
+      linkNoMatches: 'No matching annotations',
+      linkGraphOnlyTag: 'graph only',
+      viewMode: 'View mode',
+      editMode: 'Edit mode',
+      viewModeHint: 'View mode: view only, cannot select/edit (Tab toggles)',
+      viewModeBadge: 'View mode · Tab to edit',
+      toastCopied: 'Annotation copied',
+      toastCut: 'Annotation cut',
+      toastPasted: 'Annotation pasted',
+      toastPasteNoClipboard: 'Nothing to paste',
+      toastPasteNoCategory: 'Current template has no category {cat}; cannot paste',
+      toastDuplicateExact: 'Duplicated exactly (name unchanged)',
+      shortcutHints: 'Shortcuts: Enter enter sub-region · Shift+Enter / Alt+← back · T timeline · Tab view/edit · Ctrl+C/X/V copy/cut/paste · Ctrl+Shift+D exact duplicate',
+      imagePresetTabTitle: 'New board from image',
+      imagePresetMenu: 'New annotation board from this image (right panel)',
+      imagePresetHeading: 'New annotation board from referenced image',
+      imagePresetIntro: 'The image is loaded; fill in the basics to create a blank board. The image becomes the background and the canvas adopts its size. Annotate it later in "Plane Annotation".',
+      imagePresetFieldId: 'Project id',
+      imagePresetFieldTitle: 'Title',
+      imagePresetFieldDesc: 'Description',
+      imagePresetFieldTemplate: 'Template',
+      imagePresetCreate: 'Create blank board',
+      imagePresetCreating: 'Creating…',
+      imagePresetDone: 'Board created: {id} (background set). Open it from the "Plane Annotation" sidebar to continue.',
+      imagePresetFailed: 'Create failed: {message}',
+      imagePresetNoImage: 'No image data available',
+      imagePresetIdRequired: 'Project id is required',
+      imagePresetImageLoading: 'Loading image…',
       graphTitle: 'Arrow graph',
       graphSubtitle: 'Arrow connections between annotations, shown as a knowledge graph (force-directed)',
       graphProject: 'Board',
@@ -416,9 +502,9 @@ window.__ModuleLoader__.load({
       timelineAutoDone: '已自动排好时间轴',
       timelineCollapse: '收起',
       timelineExpand: '展开',
-      timelineEmpty: '提示：选中一个矩形/椭圆/多边形区域标注，在检查器勾选「作为时间轴区域」，区域内的标注就会获得时间轴维度（可用来做剧情过场设计）。',
+      timelineEmpty: '还没有时间轴。点「＋ 新建时间轴」创建一条独立时间轴，再选中需要的标注并引用进来（可填写说明）；时间轴成员不会按区域自动全收。',
       timelineNoTimed: '有 {n} 条标注未排时间——点「自动排时间」或拖动条形',
-      timelineNoItems: '区域内还没有标注，把标注放进来即可排时间轴',
+      timelineNoItems: '还没有引用标注：选中标注后点「＋ 引用所选标注」，或右键标注加入时间轴',
       timelineUntimed: '未排时间',
       timelineDragHint: '拖条形改开始时间，拖右侧改时长',
       toolLink: '连线',
@@ -471,8 +557,94 @@ window.__ModuleLoader__.load({
       parentRegionTop: '顶层地图（无父区域）',
       movedToScope: '已移动到所选父区域',
       toastDeletedWithKids: '已删除标注（含 {n} 条子标注）',
-      timelineEmptyInScope: '当前层级还没有时间轴区域：在当前层级画一个区域并勾选「作为时间轴区域」（或使用 timeline_zone 类别），里面的标注就能排时间轴。',
+      timelineEmptyInScope: '还没有时间轴。点「＋ 新建时间轴」创建一条独立时间轴，再选中需要的标注并引用进来（可填写说明）。',
       triggerGraph: '箭头图谱',
+      timelineNew: '＋ 新建时间轴',
+      timelineTitlePlaceholder: '时间轴名称',
+      timelineDescPlaceholder: '时间轴说明（可选）',
+      timelineDelete: '删除时间轴',
+      timelineDeleteConfirm: '删除这条时间轴？（只删时间轴，不删被引用的标注）',
+      timelineRegionLink: '关联区域（仅视觉提示）',
+      timelineRegionNone: '不关联区域',
+      timelineRefsSection: '时间轴引用',
+      timelineRefsNone: '还没有时间轴引用这条标注',
+      timelineNotePlaceholder: '时间轴里的说明 / 节拍备注',
+      timelineAddSelected: '＋ 引用所选标注',
+      timelineAddSelectedHint: '先在画布或列表选中一条标注，再点这里把它引用进当前时间轴',
+      timelineAddToTimeline: '引用进时间轴',
+      timelineRemoveRef: '移除引用',
+      timelineItemsTitle: '引用标注与说明（{n}）',
+      timelineAdded: '已引用进时间轴',
+      timelineRemoved: '已从时间轴移除引用',
+      timelineCreated: '已新建时间轴',
+      timelineDeleted: '已删除时间轴',
+      refSection: '引用标注板',
+      refHint: '引用其它标注板，方便告诉 AI 修改前先参考哪块板（AI 读取本板时会看到这些引用）。',
+      refNone: '还没有引用其它标注板',
+      refTargetLabel: '要引用的标注板',
+      refTargetNone: '（无其它标注板）',
+      refNotePlaceholder: '引用说明（例如：参考它的区域命名 / 时间轴写法）',
+      refAdd: '添加引用',
+      refDelete: '删除引用',
+      refOpen: '打开此板',
+      refAdded: '已添加引用',
+      refRemoved: '已删除引用',
+      refExist: '已经引用过该标注板',
+      codeCopy: '复制标识码',
+      codeCopyFull: '复制完整 ID',
+      codeCopied: '已复制标识码 {code}',
+      idCopied: '已复制完整 ID：{id}',
+      copyFailed: '复制失败',
+      contextLinkSource: '设为箭头起点（从它指向别的标注）',
+      contextLinkTarget: '设为箭头终点（别的标注指向它）',
+      contextEnterSubregion: '进入子区域',
+      contextAddTimeline: '引用进当前时间轴「{title}」',
+      contextNewTimeline: '新建时间轴并引用它',
+      contextAddWaypoint: '在此增加折点（分成两段）',
+      contextRemoveWaypoint: '删除该折点',
+      contextPaste: '粘贴标注',
+      contextCopy: '复制标注',
+      contextCut: '剪切标注',
+      contextDelete: '删除标注',
+      linkPickEnd: '点击另一个标注作为终点 → 指向「{title}」',
+      linkPickStart: '点击另一个标注作为起点 → 它指向「{title}」',
+      linkPickSame: '请选择另一条标注',
+      linkPickCancelled: '已取消箭头选取',
+      linkPhysical: '物理箭头（在地图上显示并分段）',
+      linkPhysicalHint: '关闭后只在箭头图谱和列表里显示这条关系，不在地图上画箭头。开启后可在画布上右键箭头段增加折点（分段）。',
+      linkWaypointsHint: '折点 {n} 个：在画布上右键箭头段可增加折点；右键折点可删除；选中箭头后可拖动折点。',
+      linkClearWaypoints: '清除折点',
+      linkTargetSearchPlaceholder: '搜索标注（标识码 / 标题 / id）',
+      linkTargetSelected: '已选目标：{name}',
+      linkTargetPickSearch: '选择目标标注',
+      linkNoMatches: '没有匹配的标注',
+      linkGraphOnlyTag: '仅图谱',
+      viewMode: '查看模式',
+      editMode: '编辑模式',
+      viewModeHint: '查看模式：只查看地图，不选中 / 不编辑对象（Tab 切换）',
+      viewModeBadge: '查看模式 · 按 Tab 返回编辑',
+      toastCopied: '已复制标注',
+      toastCut: '已剪切标注',
+      toastPasted: '已粘贴标注',
+      toastPasteNoClipboard: '剪贴板没有标注',
+      toastPasteNoCategory: '当前模板没有类别 {cat}，无法粘贴',
+      toastDuplicateExact: '已完整复制（不修改名称）',
+      shortcutHints: '快捷键：Enter 进入子区域 · Shift+Enter / Alt+← 返回上级 · T 时间轴 · Tab 查看/编辑 · Ctrl+C/X/V 复制/剪切/粘贴 · Ctrl+Shift+D 完整复制',
+      imagePresetTabTitle: '用图片新建标注板',
+      imagePresetMenu: '用此图片新建标注板（右侧面板）',
+      imagePresetHeading: '用引用的图片新建标注板',
+      imagePresetIntro: '图片已带入；填写基本配置后创建空白标注板，图片会作为背景图并按图片尺寸设置画布。详细标注稍后在「平面标注」里继续填写。',
+      imagePresetFieldId: '项目 id',
+      imagePresetFieldTitle: '标题',
+      imagePresetFieldDesc: '说明',
+      imagePresetFieldTemplate: '模板',
+      imagePresetCreate: '创建空白标注板',
+      imagePresetCreating: '创建中…',
+      imagePresetDone: '已创建标注板：{id}（背景图已设置）。请到左侧「平面标注」打开它继续标注。',
+      imagePresetFailed: '创建失败：{message}',
+      imagePresetNoImage: '没有可用的图片数据',
+      imagePresetIdRequired: '请填写项目 id',
+      imagePresetImageLoading: '正在读取图片…',
       graphTitle: '箭头图谱',
       graphSubtitle: '用知识图谱（力导向）方式查看标注之间的箭头连接关系',
       graphProject: '标注板',
@@ -571,43 +743,110 @@ window.__ModuleLoader__.load({
       return Infinity
     }
 
-    function timelineRegionsOf(board) {
-      return (board?.annotations ?? []).filter(a => a.timelineRegion === true && isAreaShape(a.shape))
-    }
-
-    function timelineRegionFor(ann, board) {
-      if (!ann) return null
-      const anchor = shapeAnchor(ann.shape)
-      let best = null
-      let bestArea = Infinity
-      for (const r of timelineRegionsOf(board)) {
-        if (r.id === ann.id) continue
-        if (!pointInShape(r.shape, anchor.x, anchor.y)) continue
-        const area = shapeAreaOf(r.shape)
-        if (area < bestArea) { best = r; bestArea = area }
-      }
-      return best
-    }
-
     function timelineViewOf(board) {
-      const regions = timelineRegionsOf(board)
-      const regionIds = new Set(regions.map(r => r.id))
+      const annById = new Map((board?.annotations ?? []).map(a => [a.id, a]))
       const out = []
-      for (const r of regions) {
-        const items = (board?.annotations ?? []).filter(a => !regionIds.has(a.id) && timelineRegionFor(a, board)?.id === r.id)
-        const timed = items.filter(a => a.time && Number.isFinite(Number(a.time.start)) && Number(a.time.duration) > 0)
-        timed.sort((a, b) => (Number(a.time.start) - Number(b.time.start)) || (Number(b.time.duration) - Number(a.time.duration)))
-        const untimed = items.filter(a => !(a.time && Number.isFinite(Number(a.time.start)) && Number(a.time.duration) > 0))
+      for (const t of (Array.isArray(board?.timelines) ? board.timelines : [])) {
+        const timed = []
+        const seenAnn = new Set()
+        for (const it of (Array.isArray(t.items) ? t.items : [])) {
+          const ann = annById.get(it.annotationId)
+          if (!ann || seenAnn.has(it.annotationId)) continue
+          seenAnn.add(it.annotationId)
+          const start = Number.isFinite(Number(it.start)) ? Number(it.start) : 0
+          const duration = Number(it.duration) > 0 ? Number(it.duration) : 3
+          timed.push({
+            ...ann,
+            id: ann.id,
+            annotationId: ann.id,
+            itemId: it.id,
+            start,
+            duration,
+            time: { start, duration },
+            timelineNote: typeof it.note === 'string' ? it.note : '',
+            timelineId: t.id,
+          })
+        }
+        timed.sort((a, b) => (a.start - b.start) || (b.duration - a.duration))
         let end = 0
-        for (const a of timed) end = Math.max(end, Number(a.time.start) + Number(a.time.duration))
-        out.push({ id: r.id, title: r.title || '时间轴区域', region: r, timed, untimed, end: round2(end), count: items.length })
+        for (const it of timed) end = Math.max(end, it.start + it.duration)
+        const regionId = typeof t.regionId === 'string' ? t.regionId : ''
+        const region = regionId !== '' ? (annById.get(regionId) ?? null) : null
+        out.push({
+          id: t.id, title: t.title || '时间轴', description: t.description ?? '',
+          color: t.color || '#ffd166', regionId, region,
+          timed, untimed: [], end: round2(end), count: timed.length,
+        })
       }
       return out
     }
 
-    function nextTimeStartFor(region, board) {
-      const v = timelineViewOf(board).find(t => t.id === region.id)
-      return v ? round2(v.end) : 0
+    function timelineRefsFor(board, annId) {
+      const refs = []
+      for (const t of (Array.isArray(board?.timelines) ? board.timelines : [])) {
+        for (const it of (Array.isArray(t.items) ? t.items : [])) {
+          if (it.annotationId !== annId) continue
+          refs.push({
+            timelineId: t.id, title: t.title || '时间轴', itemId: it.id,
+            start: Number(it.start) || 0, duration: Number(it.duration) > 0 ? Number(it.duration) : 3,
+            note: typeof it.note === 'string' ? it.note : '',
+          })
+        }
+      }
+      return refs
+    }
+
+    function makeTimelineIdClient(board) {
+      const used = new Set((board?.timelines ?? []).map(t => t.id))
+      for (let i = 0; i < 40; i += 1) {
+        const id = `t-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`
+        if (!used.has(id)) return id
+      }
+      return `t-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
+    }
+
+    function makeTimelineItemIdClient(timeline) {
+      const used = new Set((timeline?.items ?? []).map(it => it.id))
+      for (let i = 0; i < 40; i += 1) {
+        const id = `ti-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`
+        if (!used.has(id)) return id
+      }
+      return `ti-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
+    }
+
+    function makeReferenceIdClient(board) {
+      const used = new Set((board?.references ?? []).map(r => r.id))
+      for (let i = 0; i < 40; i += 1) {
+        const id = `r-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`
+        if (!used.has(id)) return id
+      }
+      return `r-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
+    }
+
+    function annotationCode(ann) {
+      const raw = String(ann?.id ?? ann ?? '')
+      const alnum = raw.replace(/[^a-zA-Z0-9]/g, '').toUpperCase()
+      return (alnum.slice(-6) || raw.slice(0, 6).toUpperCase())
+    }
+
+    async function copyTextToClipboard(text) {
+      try {
+        if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          await navigator.clipboard.writeText(text)
+          return true
+        }
+      } catch { /* fall through to legacy path */ }
+      try {
+        const ta = document.createElement('textarea')
+        ta.value = text
+        ta.style.position = 'fixed'
+        ta.style.opacity = '0'
+        document.body.appendChild(ta)
+        ta.select()
+        const ok = document.execCommand && document.execCommand('copy')
+        ta.remove()
+        return !!ok
+      } catch { return false }
     }
 
     function fmtT(n) {
@@ -662,45 +901,87 @@ window.__ModuleLoader__.load({
       return { x: ax + (dx / len) * ring, y: ay + (dy / len) * ring, ax, ay }
     }
 
-    /** Quadratic curve joining the anchors of two annotations (curve keeps reverse links apart). */
-    function linkCurve(fromShape, toShape) {
+    /** Straight-segment path for a physical link: from anchor → waypoints → to anchor. */
+    function linkPathPoints(fromShape, toShape, waypoints) {
       const p0 = shapeAnchor(fromShape)
       const p2 = shapeAnchor(toShape)
-      const dx = p2.x - p0.x
-      const dy = p2.y - p0.y
-      const len = Math.hypot(dx, dy)
-      const curve = Math.min(60, Math.max(14, len * 0.16))
-      const nx = len > 1e-6 ? -dy / len : 0
-      const ny = len > 1e-6 ? dx / len : 0
-      const ctrl = { x: (p0.x + p2.x) / 2 + nx * curve, y: (p0.y + p2.y) / 2 + ny * curve }
-      const at = (t) => {
-        const u = 1 - t
-        return {
-          x: u * u * p0.x + 2 * u * t * ctrl.x + t * t * p2.x,
-          y: u * u * p0.y + 2 * u * t * ctrl.y + t * t * p2.y,
-        }
+      const pts = [p0]
+      for (const w of (Array.isArray(waypoints) ? waypoints : [])) {
+        const wx = Number(w?.x)
+        const wy = Number(w?.y)
+        if (Number.isFinite(wx) && Number.isFinite(wy)) pts.push({ x: wx, y: wy })
       }
-      return { p0, p2, ctrl, at, mid: () => at(0.5), length: len }
+      pts.push(p2)
+      return pts
     }
 
-    /** Return the top-most link whose curve (away from its endpoints) is within tol of the world point. */
+    function polylineLength(pts) {
+      let len = 0
+      for (let i = 1; i < pts.length; i += 1) len += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y)
+      return len
+    }
+
+    function polylinePointAt(pts, t) {
+      const total = polylineLength(pts)
+      if (total <= 1e-9 || pts.length === 0) return { x: pts[0]?.x ?? 0, y: pts[0]?.y ?? 0 }
+      let target = Math.max(0, Math.min(1, t)) * total
+      for (let i = 1; i < pts.length; i += 1) {
+        const seg = Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y)
+        if (target <= seg || i === pts.length - 1) {
+          const u = seg > 1e-9 ? Math.max(0, Math.min(1, target / seg)) : 0
+          return { x: pts[i - 1].x + (pts[i].x - pts[i - 1].x) * u, y: pts[i - 1].y + (pts[i].y - pts[i - 1].y) * u }
+        }
+        target -= seg
+      }
+      return { x: pts[pts.length - 1].x, y: pts[pts.length - 1].y }
+    }
+
+    function polylineMid(pts) {
+      return polylinePointAt(pts, 0.5)
+    }
+
+    /** Return the top-most physical link whose segments (away from endpoints) are within tol of world point. */
     function linkHitTest(board, p, tol, allowedIds = null) {
       const map = new Map((board?.annotations ?? []).map(a => [a.id, a]))
       const hidden = new Set((board?.layers ?? []).filter(l => l.visible === false).map(l => l.id))
       const links = board?.links ?? []
       for (let li = links.length - 1; li >= 0; li -= 1) {
         const link = links[li]
+        if (link.physical === false) continue
         const from = map.get(link.from)
         const to = map.get(link.to)
         if (!from || !to) continue
         if (allowedIds && (!allowedIds.has(link.from) || !allowedIds.has(link.to))) continue
         if (hidden.has(from.layer) || hidden.has(to.layer)) continue
-        const curve = linkCurve(from.shape, to.shape)
-        let prev = curve.at(0.12)
-        for (let i = 1; i <= 12; i += 1) {
-          const cur = curve.at(0.12 + (i / 12) * 0.76)
+        const pts = linkPathPoints(from.shape, to.shape, link.waypoints)
+        let prev = polylinePointAt(pts, 0.10)
+        for (let i = 1; i <= 14; i += 1) {
+          const cur = polylinePointAt(pts, 0.10 + (i / 14) * 0.80)
           if (distPointSeg(p.x, p.y, prev.x, prev.y, cur.x, cur.y) <= tol) return link
           prev = cur
+        }
+      }
+      return null
+    }
+
+    /** Find the physical link segment under world point for context menus (insertion index = segment index). */
+    function linkSegmentHit(board, p, tol, allowedIds = null) {
+      const map = new Map((board?.annotations ?? []).map(a => [a.id, a]))
+      const hidden = new Set((board?.layers ?? []).filter(l => l.visible === false).map(l => l.id))
+      const links = board?.links ?? []
+      for (let li = links.length - 1; li >= 0; li -= 1) {
+        const link = links[li]
+        if (link.physical === false) continue
+        const from = map.get(link.from)
+        const to = map.get(link.to)
+        if (!from || !to) continue
+        if (allowedIds && (!allowedIds.has(link.from) || !allowedIds.has(link.to))) continue
+        if (hidden.has(from.layer) || hidden.has(to.layer)) continue
+        const pts = linkPathPoints(from.shape, to.shape, link.waypoints)
+        for (let i = 1; i < pts.length; i += 1) {
+          if (distPointSeg(p.x, p.y, pts[i - 1].x, pts[i - 1].y, pts[i].x, pts[i].y) <= tol) {
+            return { link, segmentIndex: i - 1 }
+          }
         }
       }
       return null
@@ -1018,6 +1299,9 @@ window.__ModuleLoader__.load({
 .pan-tool-sep { width:1px; height:18px; background:var(--dsw-alias-border-l1); margin:0 4px; }
 .pan-canvas-wrap { flex:1 1 auto; min-height:0; position:relative; overflow:hidden; background:var(--dsw-alias-bg-layer-1); }
 .pan-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:crosshair; }
+    .pan-canvas-wrap.with-hscroll .pan-canvas { height:calc(100% - 16px); }
+    .pan-canvas-wrap.with-vscroll .pan-canvas { width:calc(100% - 16px); }
+    .pan-canvas-wrap.view-only .pan-canvas { cursor:grab; }
 .pan-canvas.tool-select { cursor:default; }
 .pan-canvas.space-pan { cursor:grab; }
 .pan-canvas.space-pan:active { cursor:grabbing; }
@@ -1049,8 +1333,10 @@ window.__ModuleLoader__.load({
 .pan-empty { color:var(--dsw-alias-label-secondary); font-size:12px; padding:8px 2px; line-height:1.6; }
 .pan-coords { position:absolute; left:10px; bottom:24px; padding:2px 8px; border-radius:6px; background:rgba(0,0,0,0.55); color:#e6e6e6; font-size:11px; pointer-events:none; font-variant-numeric:tabular-nums; z-index:2; }
 .pan-zoom { position:absolute; right:22px; bottom:24px; padding:2px 8px; border-radius:6px; background:rgba(0,0,0,0.55); color:#e6e6e6; font-size:11px; pointer-events:none; font-variant-numeric:tabular-nums; z-index:2; }
-.pan-hscroll { position:absolute; left:14px; right:24px; bottom:4px; height:13px; z-index:4; border-radius:7px; background:rgba(20,24,30,0.72); border:0.5px solid var(--dsw-alias-border-l1); cursor:pointer; touch-action:none; }
-.pan-vscroll { position:absolute; right:4px; top:14px; bottom:26px; width:13px; z-index:4; border-radius:7px; background:rgba(20,24,30,0.72); border:0.5px solid var(--dsw-alias-border-l1); cursor:pointer; touch-action:none; }
+    .pan-hscroll { position:absolute; left:4px; right:4px; bottom:1px; height:12px; z-index:4; border-radius:6px; background:rgba(20,24,30,0.72); border:0.5px solid var(--dsw-alias-border-l1); cursor:pointer; touch-action:none; }
+    .pan-vscroll { position:absolute; right:1px; top:4px; bottom:18px; width:12px; z-index:4; border-radius:6px; background:rgba(20,24,30,0.72); border:0.5px solid var(--dsw-alias-border-l1); cursor:pointer; touch-action:none; }
+    .pan-canvas-wrap.with-vscroll .pan-hscroll { right:18px; }
+    .pan-canvas-wrap:not(.with-hscroll) .pan-vscroll { bottom:4px; }
 .pan-scroll-thumb { position:absolute; border-radius:6px; background:var(--dsw-alias-label-secondary); opacity:0.6; cursor:grab; }
 .pan-scroll-thumb:hover { opacity:0.9; }
 .pan-hscroll .pan-scroll-thumb { top:1px; bottom:1px; }
@@ -1077,7 +1363,27 @@ window.__ModuleLoader__.load({
 .pan-scope-crumb:hover { background:var(--dsw-alias-interactive-bg-hover); color:var(--dsw-alias-label-primary); }
 .pan-scope-crumb.active { background:var(--dsw-alias-interactive-bg-hover); color:var(--dsw-alias-label-primary); border-color:var(--dsw-alias-border-l1); font-weight:600; }
 .pan-scope-sep { opacity:0.5; flex:none; }
-.pan-graph-main { flex:1 1 auto; min-height:0; display:flex; }
+    .pan-context-menu { position:absolute; z-index:20; min-width:190px; max-width:300px; padding:5px; border-radius:8px; background:var(--dsw-alias-bg-layer-1); border:0.5px solid var(--dsw-alias-border-l2); box-shadow:0 8px 28px rgba(0,0,0,0.38); display:flex; flex-direction:column; gap:2px; }
+    .pan-context-menu .pan-ctx-title { padding:3px 7px 5px; font-size:11px; color:var(--dsw-alias-label-secondary); border-bottom:0.5px solid var(--dsw-alias-border-l1); margin-bottom:2px; overflow-wrap:anywhere; }
+    .pan-context-menu .pan-ctx-item { display:flex; align-items:center; gap:6px; width:100%; padding:5px 8px; border:0; border-radius:5px; background:transparent; color:var(--dsw-alias-label-primary); font-size:12px; font-family:inherit; text-align:left; cursor:pointer; }
+    .pan-context-menu .pan-ctx-item:hover { background:var(--dsw-alias-interactive-bg-hover); }
+    .pan-context-menu .pan-ctx-item.danger { color:#ef5350; }
+    .pan-view-badge { position:absolute; top:10px; left:50%; transform:translateX(-50%); z-index:6; padding:4px 10px; border-radius:12px; background:rgba(10,12,16,0.8); color:#ffd166; font-size:11px; border:0.5px solid rgba(255,209,102,0.45); pointer-events:none; }
+    .pan-timeline-items { display:flex; flex-direction:column; gap:3px; max-height:150px; overflow:auto; padding:4px 10px 7px; border-top:0.5px solid var(--dsw-alias-border-l1); }
+    .pan-timeline-item { display:flex; align-items:center; gap:5px; font-size:11px; min-height:25px; }
+    .pan-timeline-item .pan-timeline-item-title { border:0; background:transparent; color:var(--dsw-alias-label-primary); font-size:11px; font-family:inherit; cursor:pointer; max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:left; padding:0; flex:none; }
+    .pan-timeline-item .pan-timeline-item-title:hover { text-decoration:underline; }
+    .pan-timeline-item input { height:22px; font-size:11px; }
+    .pan-link-picker { display:flex; flex-direction:column; gap:4px; }
+    .pan-link-picker-list { display:flex; flex-direction:column; gap:2px; max-height:150px; overflow:auto; border:0.5px solid var(--dsw-alias-border-l1); border-radius:6px; padding:3px; }
+    .pan-link-picker-opt { display:flex; align-items:center; gap:5px; width:100%; padding:4px 6px; border:0; border-radius:4px; background:transparent; color:var(--dsw-alias-label-primary); font-size:11px; font-family:inherit; text-align:left; cursor:pointer; }
+    .pan-link-picker-opt:hover, .pan-link-picker-opt.active { background:var(--dsw-alias-interactive-bg-hover); }
+    .pan-code { font-family:ui-monospace,Consolas,monospace; font-size:10px; padding:0 4px; border-radius:3px; background:var(--dsw-alias-bg-layer-2); color:var(--dsw-alias-label-secondary); flex:none; }
+    .pan-ref-list { display:flex; flex-direction:column; gap:4px; margin-bottom:6px; }
+    .pan-ref-row { display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
+    .pan-image-preset { display:flex; flex-direction:column; gap:10px; padding:12px; width:100%; height:100%; overflow:auto; box-sizing:border-box; background:var(--dsw-alias-bg-layer-1); color:var(--dsw-alias-label-primary); font-size:12px; }
+    .pan-image-preset img { max-width:100%; max-height:220px; object-fit:contain; border-radius:6px; border:0.5px solid var(--dsw-alias-border-l1); background:#0b0d10; align-self:flex-start; }
+    .pan-graph-main { flex:1 1 auto; min-height:0; display:flex; }
 .pan-graph-canvas { flex:1 1 auto; min-width:0; position:relative; overflow:hidden; background:#0b0d10; }
 .pan-graph-canvas canvas { position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; }
 .pan-graph-side { flex:none; width:320px; min-height:0; overflow-y:auto; padding:10px; box-sizing:border-box; border-left:0.5px solid var(--dsw-alias-border-l1); background:var(--dsw-alias-bg-layer-2, var(--dsw-alias-bg-layer-1)); display:flex; flex-direction:column; gap:8px; }
@@ -1187,8 +1493,14 @@ window.__ModuleLoader__.load({
         const [tagDraft, setTagDraft] = useState({ id: '', text: '' })
         const [conflict, setConflict] = useState(null)
         const [settingsOpen, setSettingsOpen] = useState(false)
-        const [timelineRegionId, setTimelineRegionId] = useState('')
+        const [timelineId, setTimelineId] = useState('')
         const [timelineCollapsed, setTimelineCollapsed] = useState(false)
+        const [viewOnly, setViewOnly] = useState(false)
+        const [contextMenu, setContextMenu] = useState(null)
+        const [linkPick, setLinkPick] = useState(null)
+        const [linkTargetQuery, setLinkTargetQuery] = useState('')
+        const [refTarget, setRefTarget] = useState('')
+        const [refNote, setRefNote] = useState('')
         const [selectedLinkId, setSelectedLinkIdRaw] = useState('')
         const [linkSourceId, setLinkSourceId] = useState('')
         const [linkTargetId, setLinkTargetId] = useState('')
@@ -1215,6 +1527,7 @@ window.__ModuleLoader__.load({
         // per-annotation link-target form: reset the helper inputs whenever the selected annotation changes
         useEffect(() => {
           setLinkTargetId('')
+          setLinkTargetQuery('')
           setLinkDir('out')
         }, [selectedId])
 
@@ -1236,6 +1549,7 @@ window.__ModuleLoader__.load({
         const dragRef = useRef(null)
         const timelineBodyRef = useRef(null)
         const timelineDragRef = useRef(null)
+        const clipboardRef = useRef(null)
         const cursorPosRef = useRef(null)
         const hTrackRef = useRef(null)
         const vTrackRef = useRef(null)
@@ -1303,7 +1617,7 @@ window.__ModuleLoader__.load({
         R.current = {
           board, ext, extCats, project, selectedId, tool, activeCategory, view, draft,
           search, filterCategory, gridSnap, showGrid, bgState, canvasSize, spaceDown, busy,
-          selectedLinkId, linkSourceId, scopeId,
+          selectedLinkId, linkSourceId, scopeId, viewOnly, linkPick, contextMenu, timelineId,
         }
 
         // ── loading ──
@@ -1352,13 +1666,20 @@ window.__ModuleLoader__.load({
           setTagDraft({ id: '', text: '' })
           setConflict(null)
           setSettingsOpen(false)
-          setTimelineRegionId('')
+          setTimelineId('')
           setTimelineCollapsed(false)
           setSelectedLinkIdRaw('')
           setLinkSourceId('')
           setLinkTargetId('')
           setLinkDir('out')
           setScopeId('')
+          setTimelineId('')
+          setViewOnly(false)
+          setContextMenu(null)
+          setLinkPick(null)
+          setLinkTargetQuery('')
+          setRefTarget('')
+          setRefNote('')
           const cats = data.extension?.categories ?? []
           setActiveCategory(cats.length > 0 ? cats[0].id : '')
           undoRef.current = []
@@ -1637,43 +1958,128 @@ window.__ModuleLoader__.load({
           scheduleSave(next)
         }, [scheduleSave])
 
-        // ── timeline helpers (auto schedule + bar dragging) ──
+        // ── timeline helpers (独立时间轴：显式引用 + 说明；自动排布 + 条形拖动) ──
         const autoScheduleTimeline = useCallback((view) => {
           if (!view) return
           commitBoard((b) => {
-            const v = timelineViewOf(b).find(t => t.id === view.id)
-            if (!v) return
-            const items = [...v.timed, ...v.untimed]
+            const t = (b.timelines ?? []).find(x => x.id === view.id)
+            if (!t) return
+            const items = [...(t.items ?? [])].sort((a, bb) => (Number(a.start) || 0) - (Number(bb.start) || 0))
             let cursor = 0
-            for (const a of items) {
-              const idx = b.annotations.findIndex(x => x.id === a.id)
-              if (idx < 0) continue
-              const dur = a.time && Number(a.time.duration) > 0 ? Number(a.time.duration) : 3
-              b.annotations[idx] = { ...b.annotations[idx], time: { start: round2(cursor), duration: round2(dur) } }
+            t.items = items.map(it => {
+              const dur = Number(it.duration) > 0 ? Number(it.duration) : 3
+              const out = { ...it, start: round2(cursor), duration: round2(dur) }
               cursor += dur
-            }
+              return out
+            })
+            t.updatedAt = nowIso()
           }, { undoable: true })
           toastNow(t('timelineAutoDone'))
         }, [commitBoard, toastNow, t])
 
-        const startTimelineDrag = useCallback((e, view, span, annId, mode) => {
+        const createTimeline = useCallback((annId = '') => {
+          const b = R.current.board
+          if (!b) return ''
+          const tl = {
+            id: makeTimelineIdClient(b),
+            title: `时间轴 ${(b.timelines?.length ?? 0) + 1}`,
+            description: '', color: '#ffd166', items: [],
+            author: 'manual', createdAt: nowIso(), updatedAt: nowIso(),
+          }
+          if (annId) tl.items.push({ id: makeTimelineItemIdClient(tl), annotationId: annId, start: 0, duration: 3, note: '' })
+          commitBoard((bb) => {
+            bb.timelines = Array.isArray(bb.timelines) ? bb.timelines : []
+            bb.timelines.push(tl)
+          }, { undoable: true })
+          setTimelineId(tl.id)
+          setTimelineCollapsed(false)
+          toastNow(t('timelineCreated'))
+          return tl.id
+        }, [commitBoard, toastNow, t])
+
+        const addToTimeline = useCallback((tlId, annId) => {
+          const b = R.current.board
+          const tl = (b?.timelines ?? []).find(x => x.id === tlId)
+          if (!tl) return false
+          if ((tl.items ?? []).some(it => it.annotationId === annId)) {
+            setTimelineId(tlId)
+            setTimelineCollapsed(false)
+            return false
+          }
+          const endSec = (tl.items ?? []).reduce((m, it) => Math.max(m, Number(it.start) + Number(it.duration)), 0)
+          const item = { id: makeTimelineItemIdClient(tl), annotationId: annId, start: round2(endSec), duration: 3, note: '' }
+          commitBoard((bb) => {
+            const tt = (bb.timelines ?? []).find(x => x.id === tlId)
+            if (!tt) return
+            tt.items = Array.isArray(tt.items) ? tt.items : []
+            tt.items.push(item)
+            tt.updatedAt = nowIso()
+          }, { undoable: true })
+          setTimelineId(tlId)
+          setTimelineCollapsed(false)
+          toastNow(t('timelineAdded'))
+          return true
+        }, [commitBoard, toastNow, t])
+
+        const removeFromTimeline = useCallback((tlId, itemId) => {
+          commitBoard((bb) => {
+            const tt = (bb.timelines ?? []).find(x => x.id === tlId)
+            if (!tt) return
+            tt.items = (tt.items ?? []).filter(it => it.id !== itemId)
+            tt.updatedAt = nowIso()
+          }, { undoable: true })
+          toastNow(t('timelineRemoved'))
+        }, [commitBoard, toastNow, t])
+
+        const updateTimelineItemField = useCallback((tlId, itemId, patch, opts = {}) => {
+          commitBoard((bb) => {
+            const tt = (bb.timelines ?? []).find(x => x.id === tlId)
+            if (!tt) return
+            const it = (tt.items ?? []).find(x => x.id === itemId)
+            if (!it) return
+            Object.assign(it, patch)
+            tt.updatedAt = nowIso()
+          }, { undoable: opts.undoable === true })
+        }, [commitBoard])
+
+        const updateTimelineMeta = useCallback((tlId, patch, opts = {}) => {
+          commitBoard((bb) => {
+            const tt = (bb.timelines ?? []).find(x => x.id === tlId)
+            if (!tt) return
+            Object.assign(tt, patch)
+            if (patch.regionId === '') delete tt.regionId
+            tt.updatedAt = nowIso()
+          }, { undoable: opts.undoable === true })
+        }, [commitBoard])
+
+        const deleteTimeline = useCallback((tlId) => {
+          if (typeof window !== 'undefined' && typeof window.confirm === 'function' && !window.confirm(t('timelineDeleteConfirm'))) return
+          commitBoard((bb) => {
+            bb.timelines = (bb.timelines ?? []).filter(x => x.id !== tlId)
+          }, { undoable: true })
+          setTimelineId('')
+          toastNow(t('timelineDeleted'))
+        }, [commitBoard, toastNow, t])
+
+        const startTimelineDrag = useCallback((e, view, span, itemId, mode) => {
           const body = timelineBodyRef.current
           if (!body || !view) return
           e.preventDefault()
           e.stopPropagation()
           try { e.currentTarget?.setPointerCapture?.(e.pointerId) } catch { /* capture is best-effort */ }
           const rect = body.getBoundingClientRect()
-          const ann = R.current.board?.annotations.find(a => a.id === annId)
-          if (!ann || !ann.time) return
-          setSelectedId(annId)
+          const tl = (R.current.board?.timelines ?? []).find(x => x.id === view.id)
+          const item = (tl?.items ?? []).find(it => it.id === itemId || it.annotationId === itemId)
+          if (!item) return
+          setSelectedId(item.annotationId)
           timelineDragRef.current = {
-            annId, mode, rect, span, startX: e.clientX,
-            origStart: Number(ann.time.start) || 0,
-            origDur: Number(ann.time.duration) || 3,
+            timelineId: view.id, itemId: item.id, annotationId: item.annotationId, mode, rect, span, startX: e.clientX,
+            origStart: Number(item.start) || 0,
+            origDur: Number(item.duration) || 3,
             origBoard: clone(R.current.board),
             moved: false,
           }
-        }, [])
+        }, [setSelectedId])
 
         // ── canvas scrollbars (drag thumb/track to pan the view when zoomed in) ──
         const beginScrollDrag = useCallback((e, axis) => {
@@ -1783,16 +2189,7 @@ window.__ModuleLoader__.load({
             updatedAt: stamp,
           }
           if (R.current.scopeId) ann.parentId = R.current.scopeId
-          if (cat && cat.role === 'timeline_region' && isAreaShape(shape)) {
-            ann.timelineRegion = true
-          } else {
-            // annotations drawn inside an existing timeline region automatically get a time dimension
-            const region = timelineRegionFor(ann, b)
-            if (region) {
-              const start = nextTimeStartFor(region, b)
-              ann.time = { start, duration: 3 }
-            }
-          }
+          // timelines are independent: new annotations never join one automatically (reference them explicitly via timeline UI/tools)
           return ann
         }, [catById, extCats, defaultLayerId, t])
 
@@ -1839,6 +2236,10 @@ window.__ModuleLoader__.load({
           commitBoard((b) => {
             b.annotations = b.annotations.filter(a => !dead.has(a.id))
             b.links = (b.links ?? []).filter(l => !dead.has(l.from) && !dead.has(l.to))
+            for (const t of (b.timelines ?? [])) {
+              t.items = (t.items ?? []).filter(it => !dead.has(it.annotationId))
+              if (t.regionId && dead.has(t.regionId)) delete t.regionId
+            }
           })
           if (dead.has(R.current.selectedId)) setSelectedId('')
           if (removedLink) setSelectedLinkId('')
@@ -1865,6 +2266,100 @@ window.__ModuleLoader__.load({
           setSelectedId(copy.id)
           toastNow(t('toastDuplicated'))
         }, [commitBoard, toastNow, t])
+
+        const duplicateSelectedExact = useCallback(() => {
+          const id = R.current.selectedId
+          const b = R.current.board
+          if (!id || !b) return
+          const src = b.annotations.find(a => a.id === id)
+          if (!src) return
+          const copy = clone(src)
+          copy.id = `a-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`
+          if (copy.shape.kind === 'point') { copy.shape.x = round2(copy.shape.x + 16); copy.shape.y = round2(copy.shape.y + 16) }
+          else copy.shape = moveShapeBy(copy.shape, 16, 16)
+          // exact duplicate: title stays unchanged (no " 副本" suffix)
+          copy.createdAt = nowIso()
+          copy.updatedAt = nowIso()
+          commitBoard((bb) => { bb.annotations.push(copy) })
+          setSelectedId(copy.id)
+          toastNow(t('toastDuplicateExact'))
+        }, [commitBoard, toastNow, t])
+
+        const copySelected = useCallback(() => {
+          const id = R.current.selectedId
+          const b = R.current.board
+          if (!id || !b) return
+          const src = b.annotations.find(a => a.id === id)
+          if (!src) return
+          clipboardRef.current = clone(src)
+          toastNow(t('toastCopied'))
+        }, [toastNow, t])
+
+        const cutSelected = useCallback(() => {
+          const id = R.current.selectedId
+          const b = R.current.board
+          if (!id || !b) return
+          const src = b.annotations.find(a => a.id === id)
+          if (!src) return
+          clipboardRef.current = clone(src)
+          deleteAnnotation(id)
+          toastNow(t('toastCut'))
+        }, [deleteAnnotation, toastNow, t])
+
+        const pasteClipboard = useCallback(() => {
+          const src = clipboardRef.current
+          if (!src) { toastNow(t('toastPasteNoClipboard')); return }
+          const b = R.current.board
+          if (!b) return
+          const cats = R.current.extCats ?? []
+          if (cats.length > 0 && !cats.some(c => c.id === src.category)) {
+            toastNow(t('toastPasteNoCategory', { cat: src.category }))
+            return
+          }
+          const copy = clone(src)
+          copy.id = `a-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`
+          if (copy.shape.kind === 'point') { copy.shape.x = round2(copy.shape.x + 24); copy.shape.y = round2(copy.shape.y + 24) }
+          else copy.shape = moveShapeBy(copy.shape, 24, 24)
+          // paste into the current sub-region scope (or top level)
+          if (R.current.scopeId) copy.parentId = R.current.scopeId
+          else delete copy.parentId
+          // keep title unchanged for a true copy
+          copy.createdAt = nowIso()
+          copy.updatedAt = nowIso()
+          if (copy.layer && !(b.layers ?? []).some(l => l.id === copy.layer && l.locked !== true)) {
+            const fallback = (b.layers ?? []).find(l => l.locked !== true)
+            if (fallback) copy.layer = fallback.id
+          }
+          commitBoard((bb) => { bb.annotations.push(copy) })
+          setSelectedId(copy.id)
+          toastNow(t('toastPasted'))
+        }, [commitBoard, setSelectedId, toastNow, t])
+
+        const updateLinkById = useCallback((linkId, mutator, { undoable = false } = {}) => {
+          if (!linkId) return
+          commitBoard((b) => {
+            const l = (b.links ?? []).find(x => x.id === linkId)
+            if (!l) return
+            mutator(l, b)
+            l.author = 'manual'
+            l.updatedAt = nowIso()
+          }, { undoable })
+        }, [commitBoard])
+
+        const toggleViewOnly = useCallback(() => {
+          const next = !(R.current.viewOnly === true)
+          if (next) {
+            setSelectedId('')
+            setSelectedLinkId('')
+            setLinkSourceId('')
+            setLinkPick(null)
+            setContextMenu(null)
+            R.current.draft = null
+            setDraft(null)
+          }
+          setViewOnly(next)
+          R.current.viewOnly = next
+        }, [setSelectedId, setSelectedLinkId])
 
         const updateSelectedLink = useCallback((mutator, { undoable = false } = {}) => {
           const id = R.current.selectedLinkId
@@ -2085,11 +2580,12 @@ window.__ModuleLoader__.load({
           // labels need screen-space measurement; collect after shapes
           const labels = []
           const linkLabels = []
+          const timelineRegionIds = new Set((Array.isArray(b.timelines) ? b.timelines : []).map(tl => tl.regionId).filter(Boolean))
           for (const ann of scopeAnns) {
             if (hiddenLayers.has(ann.layer)) continue
             const isSel = ann.id === st.selectedId
             // timeline regions: warm dashed outline + subtle tint over their bounds
-            if (ann.timelineRegion === true && isAreaShape(ann.shape)) {
+            if (timelineRegionIds.has(ann.id) && isAreaShape(ann.shape)) {
               const tbd = shapeBounds(ann.shape)
               ctx.save()
               ctx.fillStyle = 'rgba(255,209,102,0.06)'
@@ -2140,36 +2636,48 @@ window.__ModuleLoader__.load({
             }
             labels.push({ ann, isSel })
           }
-          // arrow links between annotations (curved, labelled with the configured meaning)
+          // physical arrow links: straight segments through optional waypoints (non-physical = graph/list only)
           const annById = new Map(b.annotations.map(a => [a.id, a]))
           for (const link of (b.links ?? [])) {
+            if (link.physical === false) continue
             const fromAnn = annById.get(link.from)
             const toAnn = annById.get(link.to)
             if (!fromAnn || !toAnn) continue
             if (!scopeVisibleIds.has(link.from) || !scopeVisibleIds.has(link.to)) continue
             if (hiddenLayers.has(fromAnn.layer) || hiddenLayers.has(toAnn.layer)) continue
-            const curve = linkCurve(fromAnn.shape, toAnn.shape)
+            const pts = linkPathPoints(fromAnn.shape, toAnn.shape, link.waypoints)
             const isLinkSel = link.id === st.selectedLinkId
             const lcolor = link.color || '#ffd166'
             ctx.save()
             ctx.strokeStyle = lcolor
             ctx.lineWidth = (isLinkSel ? 4 : 2.8) * px(1)
             ctx.lineCap = 'round'
+            ctx.lineJoin = 'round'
             if (link.dashed) ctx.setLineDash([9 * px(1), 6 * px(1)])
             ctx.beginPath()
-            ctx.moveTo(curve.p0.x, curve.p0.y)
-            ctx.quadraticCurveTo(curve.ctrl.x, curve.ctrl.y, curve.p2.x, curve.p2.y)
+            ctx.moveTo(pts[0].x, pts[0].y)
+            for (let i = 1; i < pts.length; i += 1) ctx.lineTo(pts[i].x, pts[i].y)
             ctx.stroke()
             ctx.setLineDash([])
-            drawArrowHead(ctx, curve.ctrl.x, curve.ctrl.y, curve.p2.x, curve.p2.y, lcolor, 12 * px(1))
-            if (link.bidirectional) drawArrowHead(ctx, curve.ctrl.x, curve.ctrl.y, curve.p0.x, curve.p0.y, lcolor, 12 * px(1))
+            const last = pts[pts.length - 1]
+            const prevLast = pts[pts.length - 2]
+            drawArrowHead(ctx, prevLast.x, prevLast.y, last.x, last.y, lcolor, 12 * px(1))
+            if (link.bidirectional) {
+              const second = pts[1]
+              drawArrowHead(ctx, second.x, second.y, pts[0].x, pts[0].y, lcolor, 12 * px(1))
+            }
             if (isLinkSel) {
-              const mid = curve.mid()
-              ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#0b0d10'; ctx.lineWidth = 1.6 * px(1)
-              ctx.beginPath(); ctx.arc(mid.x, mid.y, 4.5 * px(1), 0, Math.PI * 2); ctx.fill(); ctx.stroke()
+              for (const w of (Array.isArray(link.waypoints) ? link.waypoints : [])) {
+                const r = 5 * px(1)
+                ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#0b0d10'; ctx.lineWidth = 1.6 * px(1)
+                ctx.beginPath(); ctx.rect(w.x - r, w.y - r, r * 2, r * 2); ctx.fill(); ctx.stroke()
+              }
+              const mid = polylineMid(pts)
+              ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.strokeStyle = '#0b0d10'; ctx.lineWidth = 1.2 * px(1)
+              ctx.beginPath(); ctx.arc(mid.x, mid.y, 3 * px(1), 0, Math.PI * 2); ctx.fill(); ctx.stroke()
             }
             ctx.restore()
-            linkLabels.push({ link, curve, isLinkSel, color: lcolor })
+            linkLabels.push({ link, points: pts, mid: polylineMid(pts), isLinkSel, color: lcolor })
           }
           // draft preview
           if (st.draft) {
@@ -2228,12 +2736,13 @@ window.__ModuleLoader__.load({
             const sy = lp.y * scale + ty
             if (sx < -220 || sy < -30 || sx > cw + 60 || sy > chh + 30) continue
             let label = ann.title || catById(ann.category)?.name || ann.category
-            if (ann.timelineRegion === true) label = `⏱ ${label}`
-            if (ann.time) label += ` · ${fmtT(ann.time.start)}–${fmtT(Number(ann.time.start) + Number(ann.time.duration))}s`
+            const tRefs = timelineRefsFor(b, ann.id)
+            if (timelineRegionIds.has(ann.id)) label = `⏱ ${label}`
+            if (tRefs.length > 0) label += ` · ${fmtT(tRefs[0].start)}–${fmtT(tRefs[0].start + tRefs[0].duration)}s`
             const wText = ctx.measureText(label).width
             ctx.fillStyle = isSel ? 'rgba(10,12,16,0.9)' : 'rgba(10,12,16,0.72)'
             ctx.fillRect(sx - 3, sy - 8, wText + 10, 16)
-            ctx.fillStyle = ann.timelineRegion === true ? '#ffd166' : (ann.color || '#64b5f6')
+            ctx.fillStyle = timelineRegionIds.has(ann.id) ? '#ffd166' : (ann.color || '#64b5f6')
             ctx.fillText(label, sx + 2, sy + 0.5)
             if (isSel) {
               ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 1
@@ -2276,8 +2785,7 @@ window.__ModuleLoader__.load({
             }
           }
           // arrow link labels (screen space, constant size)
-          for (const { link, curve, isLinkSel, color: lc } of linkLabels) {
-            const mid = curve.mid()
+          for (const { link, mid, isLinkSel, color: lc } of linkLabels) {
             const sx = mid.x * scale + tx
             const sy = mid.y * scale + ty
             if (sx < -200 || sy < -30 || sx > cw + 60 || sy > chh + 30) continue
@@ -2355,7 +2863,7 @@ window.__ModuleLoader__.load({
           paint()
         })
 
-        // timeline bar dragging (window-level pointer listeners)
+        // timeline bar dragging (window-level pointer listeners) — edits board.timelines items
         useEffect(() => {
           const finishDrag = () => {
             const d = timelineDragRef.current
@@ -2373,29 +2881,32 @@ window.__ModuleLoader__.load({
           const onMove = (e) => {
             const d = timelineDragRef.current
             if (!d) return
-            // lost pointerup (released outside the window): finish instead of tracking hover moves
             if (e.pointerType === 'mouse' && e.buttons === 0) { finishDrag(); return }
             if (Math.abs(e.clientX - d.startX) > 1) d.moved = true
             if (!d.moved) return
             const b = R.current.board
             if (!b) return
-            const idx = b.annotations.findIndex(a => a.id === d.annId)
-            if (idx < 0) return
-            const ann = b.annotations[idx]
-            if (!ann.time) return
             const usable = Math.max(1, d.rect.width - 16)
             const dxSec = ((e.clientX - d.startX) / usable) * d.span
             const snap = 0.1
-            let nextTime
-            if (d.mode === 'move') {
-              const start = Math.max(0, Math.round((d.origStart + dxSec) / snap) * snap)
-              nextTime = { ...ann.time, start: round2(start) }
-            } else {
-              const dur = Math.max(0.2, Math.round((d.origDur + dxSec) / snap) * snap)
-              nextTime = { ...ann.time, duration: round2(dur) }
+            const delta = Math.round(dxSec / snap) * snap
+            const next = {
+              ...b,
+              timelines: (b.timelines ?? []).map(tl => {
+                if (tl.id !== d.timelineId) return tl
+                return {
+                  ...tl,
+                  updatedAt: nowIso(),
+                  items: (tl.items ?? []).map(it => {
+                    if (it.id !== d.itemId) return it
+                    if (d.mode === 'move') return { ...it, start: round2(Math.max(0, d.origStart + delta)) }
+                    return { ...it, duration: round2(Math.max(0.2, d.origDur + delta)) }
+                  }),
+                }
+              }),
             }
-            R.current.board = { ...b, annotations: b.annotations.map((a, i) => i === idx ? { ...a, time: nextTime, author: 'manual', updatedAt: nowIso() } : a) }
-            setBoard(R.current.board)
+            R.current.board = next
+            setBoard(next)
             paint()
           }
           const onUp = () => finishDrag()
@@ -2455,18 +2966,75 @@ window.__ModuleLoader__.load({
           if (!b || R.current.busy) return
           const canvas = canvasRef.current
           if (!canvas) return
-          e.preventDefault()
-          canvas.setPointerCapture?.(e.pointerId)
+          if (e.button !== 2) {
+            e.preventDefault()
+            canvas.setPointerCapture?.(e.pointerId)
+          }
           const p = screenToWorld(e.clientX, e.clientY)
           const st = R.current
-          // pan: middle button or space held (or select tool on empty handled below)
-          if (e.button === 1 || keyRef.current.space || (e.button === 2 && st.tool !== 'polyline' && st.tool !== 'polygon')) {
+          if (st.contextMenu) setContextMenu(null)
+          if (st.viewOnly) {
+            // view mode: only pan/zoom, never select or edit
+            if (e.button === 0 || e.button === 1) {
+              dragRef.current = { mode: 'pan', sx: e.clientX, sy: e.clientY, tx: st.view.tx, ty: st.view.ty }
+            }
+            return
+          }
+          // pan: middle button or space held (select tool on empty starts pan below)
+          if (e.button === 1 || keyRef.current.space) {
             dragRef.current = { mode: 'pan', sx: e.clientX, sy: e.clientY, tx: st.view.tx, ty: st.view.ty }
             return
           }
           if (e.button === 2) {
-            // right-click: finish polyline / cancel draft
+            // right-click: finish polyline / cancel draft (context menu is handled in onContextMenu)
             if (st.draft) finishDraft(st.draft)
+            return
+          }
+          // pending endpoint picking from the annotation context menu: set source/target → click the other annotation
+          if (st.linkPick) {
+            const ltol = 8 / st.view.scale
+            const hiddenLp = new Set((b.layers ?? []).filter(l => l.visible === false).map(l => l.id))
+            const scopeNowLp = st.scopeId || ''
+            const visibleLp = b.annotations.filter(a => (a.parentId || '') === scopeNowLp && !hiddenLp.has(a.layer)).slice().reverse()
+            let hitLp = null
+            for (const ann of visibleLp) {
+              if (hitShape(ann.shape, p.x, p.y, ltol).hit) { hitLp = ann; break }
+            }
+            if (hitLp === null) {
+              for (const ann of visibleLp) {
+                if (hitShape(ann.shape, p.x, p.y, ltol).inside) { hitLp = ann; break }
+              }
+            }
+            if (hitLp === null) {
+              setLinkPick(null)
+              toastNow(t('linkPickCancelled'))
+              return
+            }
+            if (hitLp.id === st.linkPick.id) {
+              toastNow(t('linkPickSame'))
+              return
+            }
+            if (isLayerLocked(hitLp.layer)) return
+            const fromId = st.linkPick.role === 'source' ? st.linkPick.id : hitLp.id
+            const toId = st.linkPick.role === 'source' ? hitLp.id : st.linkPick.id
+            const existingLp = (b.links ?? []).find(l => l.from === fromId && l.to === toId)
+            if (existingLp) {
+              setSelectedLinkId(existingLp.id)
+              setLinkPick(null)
+              return
+            }
+            const linkLp = {
+              id: makeLinkIdClient(), from: fromId, to: toId,
+              label: '', description: '', color: '#ffd166', bidirectional: false, dashed: false, physical: true,
+              author: 'manual', createdAt: nowIso(), updatedAt: nowIso(),
+            }
+            commitBoard((bb) => {
+              bb.links = Array.isArray(bb.links) ? bb.links : []
+              bb.links.push(linkLp)
+            }, { undoable: true })
+            setSelectedLinkId(linkLp.id)
+            setLinkPick(null)
+            toastNow(t('toastLinkAdded'))
             return
           }
           if (st.tool === 'select') {
@@ -2475,6 +3043,17 @@ window.__ModuleLoader__.load({
             // 1) handles of selected annotation (only when in the current scope, layer visible and unlocked)
             const scopeNow = st.scopeId || ''
             const selAnn = b.annotations.find(a => a.id === st.selectedId && (a.parentId || '') === scopeNow)
+            // selected link's bend points can be dragged
+            const selLinkNow = (b.links ?? []).find(l => l.id === st.selectedLinkId)
+            if (selLinkNow && selLinkNow.physical !== false && Array.isArray(selLinkNow.waypoints)) {
+              for (let wi = 0; wi < selLinkNow.waypoints.length; wi += 1) {
+                const w = selLinkNow.waypoints[wi]
+                if (Math.hypot(p.x - w.x, p.y - w.y) <= Math.max(tol, 10 / st.view.scale)) {
+                  dragRef.current = { mode: 'link-waypoint', linkId: selLinkNow.id, waypointIndex: wi, origBoard: clone(b) }
+                  return
+                }
+              }
+            }
             if (selAnn && !isLayerLocked(selAnn.layer) && !hiddenLayersSel.has(selAnn.layer)) {
               for (const hd of handlesOf(selAnn.shape)) {
                 if (Math.hypot(p.x - hd.x, p.y - hd.y) <= Math.max(tol, 9 / st.view.scale)) {
@@ -2574,13 +3153,13 @@ window.__ModuleLoader__.load({
             }
             const link = {
               id: makeLinkIdClient(), from: srcId, to: hitAnn.id,
-              label: '', description: '', color: '#ffd166', bidirectional: false, dashed: false,
+              label: '', description: '', color: '#ffd166', bidirectional: false, dashed: false, physical: true,
               author: 'manual', createdAt: nowIso(), updatedAt: nowIso(),
             }
             commitBoard((bb) => {
               bb.links = Array.isArray(bb.links) ? bb.links : []
               bb.links.push(link)
-            })
+            }, { undoable: true })
             // keep source + link tool active: one annotation can point to many others
             setSelectedLinkId(link.id)
             toastNow(t('toastLinkAdded'))
@@ -2723,6 +3302,21 @@ window.__ModuleLoader__.load({
             paint()
             return
           }
+          if (d.mode === 'link-waypoint') {
+            if (e.movementX !== 0 || e.movementY !== 0) d.moved = true
+            const b = st.board
+            if (!b) return
+            R.current.board = {
+              ...b,
+              links: (b.links ?? []).map(l => l.id !== d.linkId ? l : {
+                ...l,
+                waypoints: (l.waypoints ?? []).map((w, i) => i === d.waypointIndex ? { x: round2(p.x), y: round2(p.y) } : w),
+              }),
+            }
+            setBoard(R.current.board)
+            paint()
+            return
+          }
           if (d.mode === 'move') {
             const canvas = canvasRef.current
             const b = st.board
@@ -2786,7 +3380,7 @@ window.__ModuleLoader__.load({
             if (cur) finishDraft(cur)
             return
           }
-          if (d.mode === 'handle' || d.mode === 'move' || d.mode === 'offset-dir') {
+          if (d.mode === 'handle' || d.mode === 'move' || d.mode === 'offset-dir' || d.mode === 'link-waypoint') {
             const latest = R.current.board
             if (!latest) return
             if (!d.moved) {
@@ -2798,17 +3392,14 @@ window.__ModuleLoader__.load({
               return
             }
             const fixed = clone(latest)
+            if (d.mode === 'link-waypoint') {
+              const lk = (fixed.links ?? []).find(l => l.id === d.linkId)
+              if (lk) lk.updatedAt = nowIso()
+            }
             const ann = fixed.annotations.find(a => a.id === d.annId)
             if (ann) {
               ann.author = 'manual'
               ann.updatedAt = nowIso()
-              if (d.mode === 'move' && ann.timelineRegion !== true && !ann.time) {
-                const reg = timelineRegionFor(ann, fixed)
-                if (reg) {
-                  const tv = timelineViewOf(fixed).find(t => t.id === reg.id)
-                  ann.time = { start: tv ? round2(tv.end) : 0, duration: 3 }
-                }
-              }
             }
             if (d.mode === 'move') {
               const kidIds = descendantsOf(d.origBoard ?? fixed, d.annId)
@@ -2816,13 +3407,6 @@ window.__ModuleLoader__.load({
                 if (!kidIds.has(a.id)) continue
                 a.author = 'manual'
                 a.updatedAt = nowIso()
-                if (a.timelineRegion !== true && !a.time) {
-                  const reg = timelineRegionFor(a, fixed)
-                  if (reg) {
-                    const tv = timelineViewOf(fixed).find(t => t.id === reg.id)
-                    a.time = { start: tv ? round2(tv.end) : 0, duration: 3 }
-                  }
-                }
               }
             }
             R.current.board = fixed
@@ -2839,7 +3423,7 @@ window.__ModuleLoader__.load({
         const onPointerCancel = useCallback(() => {
           const d = dragRef.current
           dragRef.current = null
-          if (d && (d.mode === 'move' || d.mode === 'handle' || d.mode === 'offset-dir') && d.origBoard) {
+          if (d && (d.mode === 'move' || d.mode === 'handle' || d.mode === 'offset-dir' || d.mode === 'link-waypoint') && d.origBoard) {
             R.current.board = d.origBoard
             setBoard(d.origBoard)
             paint()
@@ -2867,10 +3451,67 @@ window.__ModuleLoader__.load({
               if (!e.repeat) e.preventDefault()
             }
             if (typing) return
+            const mod = e.ctrlKey || e.metaKey
+            const key = e.key.toLowerCase()
             if (e.key === 'Escape') {
+              if (R.current.linkPick) { setLinkPick(null); toastNow(t('linkPickCancelled')); return }
+              if (R.current.contextMenu) { setContextMenu(null); return }
               if (R.current.linkSourceId) { setLinkSourceId(''); if (R.current.tool === 'link') setTool('select'); return }
               if (R.current.selectedLinkId) { setSelectedLinkId(''); return }
-              if (R.current.draft) { setDraft(null); R.current.draft = null }
+              if (R.current.selectedId) { setSelectedId(''); return }
+              if (R.current.draft) { setDraft(null); R.current.draft = null; return }
+              if (R.current.viewOnly) { setViewOnly(false); return }
+              return
+            }
+            if (e.key === 'Tab') {
+              e.preventDefault()
+              toggleViewOnly()
+              return
+            }
+            if (R.current.viewOnly) return
+            if (mod && key === 'z') {
+              e.preventDefault()
+              if (e.shiftKey) redo(); else undo()
+              return
+            }
+            if (mod && key === 'y') {
+              e.preventDefault(); redo(); return
+            }
+            if (mod && key === 'd') {
+              e.preventDefault()
+              if (e.shiftKey) duplicateSelectedExact(); else duplicateSelected()
+              return
+            }
+            if (mod && key === 'c') { e.preventDefault(); copySelected(); return }
+            if (mod && key === 'x') { e.preventDefault(); cutSelected(); return }
+            if (mod && key === 'v') { e.preventDefault(); pasteClipboard(); return }
+            if (e.key === 'Enter') {
+              if (R.current.draft) { finishDraft(R.current.draft); return }
+              if (e.shiftKey) {
+                const sc = R.current.scopeId || ''
+                if (sc !== '') {
+                  e.preventDefault()
+                  const par = (R.current.board?.annotations ?? []).find(a => a.id === sc)
+                  enterScope(par?.parentId || '')
+                }
+                return
+              }
+              const selNow = (R.current.board?.annotations ?? []).find(a => a.id === R.current.selectedId)
+              if (selNow && isAreaShape(selNow.shape)) { e.preventDefault(); enterScope(selNow.id); return }
+              return
+            }
+            if (e.altKey && e.key === 'ArrowLeft') {
+              e.preventDefault()
+              const sc = R.current.scopeId || ''
+              if (sc !== '') {
+                const par = (R.current.board?.annotations ?? []).find(a => a.id === sc)
+                enterScope(par?.parentId || '')
+              }
+              return
+            }
+            if (!mod && !e.altKey && key === 't') {
+              e.preventDefault()
+              if ((R.current.board?.timelines ?? []).length > 0) setTimelineCollapsed(v => !v)
               return
             }
             if ((e.key === 'Delete' || e.key === 'Backspace') && R.current.selectedLinkId) {
@@ -2883,29 +3524,16 @@ window.__ModuleLoader__.load({
               deleteAnnotation(R.current.selectedId)
               return
             }
-            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
-              e.preventDefault()
-              if (e.shiftKey) redo(); else undo()
-              return
+            if (!mod && !e.altKey) {
+              if (e.key === '1') { setLinkSourceId(''); setLinkPick(null); setTool('select') }
+              if (e.key === '2') { setLinkSourceId(''); setLinkPick(null); setTool('point') }
+              if (e.key === '3') { setLinkSourceId(''); setLinkPick(null); setTool('line') }
+              if (e.key === '4') { setLinkSourceId(''); setLinkPick(null); setTool('rect') }
+              if (e.key === '5') { setLinkSourceId(''); setLinkPick(null); setTool('ellipse') }
+              if (e.key === '6') { setLinkSourceId(''); setLinkPick(null); setTool('polygon') }
+              if (e.key === '7') { setLinkSourceId(''); setLinkPick(null); setTool('polyline') }
+              if (e.key === '8') { setLinkSourceId(''); setLinkPick(null); setTool('link') }
             }
-            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
-              e.preventDefault(); redo(); return
-            }
-            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd') {
-              e.preventDefault(); duplicateSelected(); return
-            }
-            if (e.key === 'Enter' && R.current.draft) {
-              finishDraft(R.current.draft)
-              return
-            }
-            if (e.key === '1') { setLinkSourceId(''); setTool('select') }
-            if (e.key === '2') { setLinkSourceId(''); setTool('point') }
-            if (e.key === '3') { setLinkSourceId(''); setTool('line') }
-            if (e.key === '4') { setLinkSourceId(''); setTool('rect') }
-            if (e.key === '5') { setLinkSourceId(''); setTool('ellipse') }
-            if (e.key === '6') { setLinkSourceId(''); setTool('polygon') }
-            if (e.key === '7') { setLinkSourceId(''); setTool('polyline') }
-            if (e.key === '8') { setLinkSourceId(''); setTool('link') }
           }
           const onKeyUp = (e) => {
             if (e.code === 'Space') { keyRef.current.space = false; setSpaceDown(false) }
@@ -2919,11 +3547,62 @@ window.__ModuleLoader__.load({
             window.removeEventListener('keyup', onKeyUp)
             window.removeEventListener('blur', onBlurWindow)
           }
-        }, [deleteAnnotation, deleteSelectedLink, duplicateSelected, finishDraft, redo, saveNow, setSelectedLinkId, toastNow, undo])
+        }, [copySelected, cutSelected, deleteAnnotation, deleteSelectedLink, duplicateSelected, duplicateSelectedExact, enterScope, finishDraft, pasteClipboard, redo, saveNow, setSelectedId, setSelectedLinkId, toastNow, toggleViewOnly, undo])
+
+        const onCanvasContextMenu = useCallback((e) => {
+          const b = R.current.board
+          if (!b) return
+          e.preventDefault()
+          const st = R.current
+          if (st.viewOnly) return
+          if (st.draft) return
+          const p = screenToWorld(e.clientX, e.clientY)
+          const tol = 10 / st.view.scale
+          const scope = st.scopeId || ''
+          const hidden = new Set((b.layers ?? []).filter(l => l.visible === false).map(l => l.id))
+          const visible = b.annotations.filter(a => (a.parentId || '') === scope && !hidden.has(a.layer)).slice().reverse()
+          const wrap = wrapRef.current
+          const rect = wrap ? wrap.getBoundingClientRect() : canvasRef.current.getBoundingClientRect()
+          let menu = null
+          // selected physical link's bend point?
+          const selLinkNow = (b.links ?? []).find(l => l.id === st.selectedLinkId)
+          if (selLinkNow && selLinkNow.physical !== false && Array.isArray(selLinkNow.waypoints)) {
+            for (let i = 0; i < selLinkNow.waypoints.length; i += 1) {
+              const w = selLinkNow.waypoints[i]
+              if (Math.hypot(p.x - w.x, p.y - w.y) <= Math.max(tol, 11 / st.view.scale)) {
+                menu = { kind: 'linkWaypoint', linkId: selLinkNow.id, index: i }
+                break
+              }
+            }
+          }
+          if (menu === null) {
+            const allowedIds = new Set(visible.map(a => a.id))
+            if (scope !== '') allowedIds.add(scope)
+            const seg = linkSegmentHit(b, p, tol * 0.95, allowedIds)
+            if (seg) menu = { kind: 'linkSegment', linkId: seg.link.id, segmentIndex: seg.segmentIndex, wx: round2(p.x), wy: round2(p.y) }
+          }
+          if (menu === null) {
+            let hit = null
+            for (const ann of visible) {
+              if (hitShape(ann.shape, p.x, p.y, tol).hit) { hit = ann; break }
+            }
+            if (hit === null) {
+              for (const ann of visible) {
+                if (hitShape(ann.shape, p.x, p.y, tol).inside) { hit = ann; break }
+              }
+            }
+            if (hit) menu = { kind: 'annotation', annId: hit.id }
+          }
+          if (menu === null) menu = { kind: 'canvas', wx: round2(p.x), wy: round2(p.y) }
+          menu.x = Math.max(4, Math.min(e.clientX - rect.left, Math.max(4, rect.width - 240)))
+          menu.y = Math.max(4, Math.min(e.clientY - rect.top, Math.max(4, rect.height - 230)))
+          setContextMenu(menu)
+        }, [screenToWorld])
 
         const onCanvasDoubleClick = useCallback((e) => {
           const b = R.current.board
-          if (!b || R.current.tool !== 'select' || R.current.draft) return
+          if (!b || R.current.draft) return
+          if (!R.current.viewOnly && R.current.tool !== 'select') return
           const p = screenToWorld(e.clientX, e.clientY)
           const tol = 8 / R.current.view.scale
           const scope = R.current.scopeId || ''
@@ -3154,9 +3833,9 @@ window.__ModuleLoader__.load({
         const filteredAnnotations = annotations.filter(a => {
           if (filterCategory !== '' && a.category !== filterCategory) return false
           if (search.trim() !== '') {
-            const q = search.trim().toLowerCase()
+            const q = search.trim().toLowerCase().replace(/^#/, '')
             const cat = catById(a.category)
-            const hay = [a.title, a.description, a.category, cat?.name ?? '', ...(a.tags ?? []), JSON.stringify(a.props ?? {})].join(' ').toLowerCase()
+            const hay = [a.title, a.id, annotationCode(a), a.description, a.category, cat?.name ?? '', ...(a.tags ?? []), JSON.stringify(a.props ?? {})].join(' ').toLowerCase()
             if (!hay.includes(q)) return false
           }
           return true
@@ -3164,11 +3843,8 @@ window.__ModuleLoader__.load({
         const catCounts = {}
         for (const a of annotations) catCounts[a.category] = (catCounts[a.category] ?? 0) + 1
         const allTimelineViews = timelineViewOf(board)
-        const selRegionId = selectedAnn && selectedAnn.timelineRegion === true && isAreaShape(selectedAnn.shape) ? selectedAnn.id : ''
-        const selContainingRegion = selectedAnn && selectedAnn.timelineRegion !== true ? timelineRegionFor(selectedAnn, board) : null
-        // timeline panel follows the current scope (plus the selected annotation's timeline region)
-        const timelineViews = allTimelineViews.filter(v => v.id === scopeId || (v.region.parentId || '') === scopeId || v.id === selRegionId || v.id === (selContainingRegion?.id ?? ''))
-        const activeTimelineId = selRegionId || (selContainingRegion?.id ?? '') || (timelineRegionId !== '' && timelineViews.some(v => v.id === timelineRegionId) ? timelineRegionId : (timelineViews[0]?.id ?? ''))
+        const timelineViews = allTimelineViews
+        const activeTimelineId = timelineId !== '' && timelineViews.some(v => v.id === timelineId) ? timelineId : (timelineViews[0]?.id ?? '')
         const activeTimeline = timelineViews.find(v => v.id === activeTimelineId) ?? null
 
         // ── render: project list ──
@@ -3380,6 +4056,41 @@ window.__ModuleLoader__.load({
             h(Field, { label: t('boardHeight') }, h('input', { className: 'pan-input', style: { width: '90px' }, type: 'number', value: board.canvas.height, onChange: (e) => { const n = Number(e.target.value); if (Number.isFinite(n) && n > 0) commitBoard((b) => { b.canvas.height = round2(n) }, { undoable: false }) } })),
             h('span', { className: 'pan-hint', style: { paddingBottom: '6px' } }, `${rootDir}/${board.id}/board.json`),
             h('button', { className: 'pan-btn', onClick: () => setSettingsOpen(false) }, t('close')),
+            h('div', { style: { display: 'flex', flexDirection: 'column', gap: '5px', flex: '1 1 100%', borderTop: '0.5px solid var(--dsw-alias-border-l1)', paddingTop: '8px', marginTop: '2px' } },
+              h('div', { className: 'pan-sec-title', style: { margin: '0' } }, h('span', null, t('refSection'))),
+              h('p', { className: 'pan-hint', style: { margin: 0 } }, t('refHint')),
+              (board.references ?? []).length === 0
+                ? h('p', { className: 'pan-hint', style: { margin: 0 } }, t('refNone'))
+                : h('div', { className: 'pan-ref-list' },
+                    (board.references ?? []).map(r => h('div', { key: r.id, className: 'pan-ref-row' },
+                      h('span', { style: { fontWeight: 600, minWidth: '90px' } }, r.project),
+                      h('button', { className: 'pan-btn', style: { height: '22px', padding: '0 6px', fontSize: '11px' }, disabled: r.project === board.id || !(projects ?? []).some(pp => pp.id === r.project), onClick: () => { void openProject(r.project) } }, t('refOpen')),
+                      h('button', { className: 'pan-btn danger', style: { height: '22px', padding: '0 6px', fontSize: '11px' }, onClick: () => {
+                        commitBoard((b) => { b.references = (b.references ?? []).filter(x => x.id !== r.id) }, { undoable: true })
+                        toastNow(t('refRemoved'))
+                      } }, t('refDelete')),
+                      h('input', { className: 'pan-input', style: { flex: '1 1 240px', height: '24px', fontSize: '11px' }, placeholder: t('refNotePlaceholder'), value: r.note ?? '', onFocus: () => pushUndoPoint(), onChange: (e) => {
+                        const val = e.target.value
+                        commitBoard((b) => { const rr = (b.references ?? []).find(x => x.id === r.id); if (rr) rr.note = val }, { undoable: false })
+                      } }),
+                    )),
+                  ),
+              h('div', { className: 'pan-row', style: { flexWrap: 'wrap' } },
+                h('select', { className: 'pan-select', style: { height: '26px', maxWidth: '200px', width: 'auto' }, value: refTarget, onChange: (e) => setRefTarget(e.target.value) },
+                  h('option', { value: '' }, t('refTargetNone')),
+                  (projects ?? []).filter(pp => pp.id !== board.id && !(board.references ?? []).some(r => r.project === pp.id)).map(pp => h('option', { key: pp.id, value: pp.id }, pp.title ? `${pp.title}（${pp.id}）` : pp.id)),
+                ),
+                h('input', { className: 'pan-input', style: { flex: '1 1 200px', height: '26px', fontSize: '11px' }, placeholder: t('refNotePlaceholder'), value: refNote, onChange: (e) => setRefNote(e.target.value) }),
+                h('button', { className: 'pan-btn', disabled: refTarget === '' || (board.references ?? []).some(r => r.project === refTarget), onClick: () => {
+                  if ((board.references ?? []).some(r => r.project === refTarget)) { toastNow(t('refExist')); return }
+                  const ref = { id: makeReferenceIdClient(board), project: refTarget, note: refNote.trim(), author: 'manual', createdAt: nowIso(), updatedAt: nowIso() }
+                  commitBoard((b) => { b.references = Array.isArray(b.references) ? b.references : []; b.references.push(ref) }, { undoable: true })
+                  setRefTarget('')
+                  setRefNote('')
+                  toastNow(t('refAdded'))
+                } }, t('refAdd')),
+              ),
+            ),
           ) : null,
           h('div', { className: 'pan-main' },
             // ── left panel ──
@@ -3430,13 +4141,17 @@ window.__ModuleLoader__.load({
                     const cat = catById(ann.category)
                     return h('div', {
                       key: ann.id, className: `pan-anno${selectedId === ann.id ? ' active' : ''}`,
-                      onClick: () => { setSelectedId(ann.id); setTool('select') },
+                      onClick: () => { if (R.current.viewOnly) return; setSelectedId(ann.id); setTool('select') },
                       title: ann.description || ann.title,
                     },
                       h('span', { className: 'pan-anno-dot', style: { background: ann.color ?? cat?.color ?? '#64b5f6' } }),
                       h('span', { className: 'pan-anno-title' }, ann.title || cat?.name || ann.category),
-                      ann.timelineRegion === true ? h('span', { className: 'pan-chip', style: { padding: '0 4px' }, title: t('timelineSection') }, '⏱') : null,
-                      ann.time ? h('span', { className: 'pan-chip', style: { padding: '0 4px' }, title: timeSpanText(ann.time) }, `${fmtT(ann.time.start)}s`) : null,
+                      h('span', { className: 'pan-code', title: `${t('codeCopy')} #${annotationCode(ann)}` }, `#${annotationCode(ann)}`),
+                      (() => {
+                        const refs = timelineRefsFor(board, ann.id)
+                        if (refs.length === 0) return null
+                        return h('span', { className: 'pan-chip', style: { padding: '0 4px' }, title: refs.map(r => `${r.title} · ${timeSpanText({ start: r.start, duration: r.duration })}${r.note ? ' — ' + r.note : ''}`).join('\n') }, `⏱${fmtT(refs[0].start)}s`)
+                      })(),
                       ann.offset ? h('span', { className: 'pan-chip', style: { padding: '0 4px' }, title: offsetFullText(ann.offset, grid) }, '↗') : null,
                       (board.links ?? []).some(l => l.from === ann.id || l.to === ann.id) ? h('span', { className: 'pan-chip', style: { padding: '0 4px' }, title: t('linksSection') }, '⇗') : null,
                       allAnnotations.some(a => a.parentId === ann.id) ? h('span', { className: 'pan-chip', style: { padding: '0 4px' }, title: t('subRegionSection') }, `▣${allAnnotations.filter(a => a.parentId === ann.id).length}`) : null,
@@ -3449,17 +4164,20 @@ window.__ModuleLoader__.load({
             h('div', { className: 'pan-center' },
               h('div', { className: 'pan-tools' },
                 toolButtons.map(([id, label, glyph, key]) => h('button', {
-                  key: id, className: `pan-btn${tool === id ? ' active' : ''}`, title: key ? t('keyHint', { key }) : label,
+                  key: id, className: `pan-btn${tool === id ? ' active' : ''}`, title: key ? t('keyHint', { key }) : label, disabled: viewOnly,
                   onClick: () => {
+                    if (R.current.viewOnly) return
                     R.current.draft = null
                     setDraft(null)
                     setLinkSourceId('')
+                    setLinkPick(null)
                     setTool(id)
                   },
                 }, h('span', { style: { opacity: 0.85 } }, glyph), label)),
                 h('div', { className: 'pan-tool-sep' }),
-                h('button', { className: 'pan-btn', onClick: undo, disabled: undoRef.current.length === 0, title: 'Ctrl+Z' }, '↶'),
-                h('button', { className: 'pan-btn', onClick: redo, disabled: redoRef.current.length === 0, title: 'Ctrl+Y' }, '↷'),
+                h('button', { className: 'pan-btn', onClick: undo, disabled: undoRef.current.length === 0 || viewOnly, title: 'Ctrl+Z' }, '↶'),
+                h('button', { className: 'pan-btn', onClick: redo, disabled: redoRef.current.length === 0 || viewOnly, title: 'Ctrl+Y' }, '↷'),
+                h('button', { className: `pan-btn${viewOnly ? ' active' : ''}`, title: t('viewModeHint'), onClick: toggleViewOnly }, viewOnly ? `👁 ${t('editMode')}` : `👁 ${t('viewMode')}`),
                 h('button', { className: 'pan-btn', title: t('fit'), onClick: () => {
                   const b = R.current.board
                   if (!b) return
@@ -3481,7 +4199,7 @@ window.__ModuleLoader__.load({
                 h('button', { className: 'pan-btn', onClick: () => fileInputRef.current?.click(), disabled: busy }, t('bgUpload')),
                 h('input', { ref: fileInputRef, type: 'file', accept: 'image/*', className: 'pan-hidden', onChange: (e) => { const f = e.target.files?.[0]; if (f) void uploadBackground(f); e.target.value = '' } }),
                 h('div', { className: 'pan-spacer' }),
-                h('span', { className: 'pan-hint' }, tool === 'link' ? (linkSourceId !== '' ? t('linkPickTarget') : t('linkPickSource')) : t('canvasHint')),
+                h('span', { className: 'pan-hint', title: t('shortcutHints') }, viewOnly ? t('viewModeHint') : linkPick ? (linkPick.role === 'source' ? t('linkPickEnd', { title: (board.annotations.find(a => a.id === linkPick.id)?.title) || annotationCode({ id: linkPick.id }) }) : t('linkPickStart', { title: (board.annotations.find(a => a.id === linkPick.id)?.title) || annotationCode({ id: linkPick.id }) })) : tool === 'link' ? (linkSourceId !== '' ? t('linkPickTarget') : t('linkPickSource')) : t('canvasHint')),
               ),
               h('div', { className: 'pan-scope-bar' },
                 h('button', { className: `pan-scope-crumb${scopeId === '' ? ' active' : ''}`, onClick: () => enterScope(''), title: t('scopeRootHint') }, t('scopeRoot')),
@@ -3493,7 +4211,7 @@ window.__ModuleLoader__.load({
                 scopeId !== '' ? h('div', { className: 'pan-spacer' }) : null,
                 scopeId !== '' ? h('button', { className: 'pan-btn', style: { height: '22px', padding: '0 8px', fontSize: '11px' }, onClick: () => enterScope(scopeParent?.parentId || '') }, t('scopeUp')) : null,
               ),
-              h('div', { className: 'pan-canvas-wrap', ref: wrapRef },
+              h('div', { className: `pan-canvas-wrap${sOverflowX > 1 ? ' with-hscroll' : ''}${sOverflowY > 1 ? ' with-vscroll' : ''}${viewOnly ? ' view-only' : ''}`, ref: wrapRef },
                 h('canvas', {
                   ref: canvasRef,
                   className: `pan-canvas${tool === 'select' ? ' tool-select' : ''}${spaceDown ? ' space-pan' : ''}`,
@@ -3506,18 +4224,89 @@ window.__ModuleLoader__.load({
                     if (dragRef.current === null && coordRef.current) coordRef.current.textContent = ''
                     if (R.current.linkSourceId !== '') paint()
                   },
-                  onContextMenu: (e) => e.preventDefault(),
+                  onContextMenu: onCanvasContextMenu,
                   onDoubleClick: (e) => {
-                    // finish polyline / polygon on double click; in select mode double-click an area to enter its sub-region
+                    // finish polyline / polygon on double click; double-click an area to enter its sub-region (also in view mode)
                     const st = R.current
                     if (st.draft && (st.draft.kind === 'polyline' || st.draft.kind === 'polygon')) {
                       e.preventDefault()
                       finishDraft(st.draft)
                       return
                     }
-                    if (st.tool === 'select' && !st.draft) onCanvasDoubleClick(e)
+                    if ((st.viewOnly || st.tool === 'select') && !st.draft) onCanvasDoubleClick(e)
                   },
                 }),
+                viewOnly ? h('div', { className: 'pan-view-badge' }, t('viewModeBadge')) : null,
+                contextMenu ? (() => {
+                  const closeMenu = () => setContextMenu(null)
+                  const item = (key, label, onClick, opts = {}) => h('button', { key, className: `pan-ctx-item${opts.danger ? ' danger' : ''}`, disabled: opts.disabled === true, onClick: () => { closeMenu(); onClick() } }, label)
+                  const items = []
+                  let title = ''
+                  if (contextMenu.kind === 'annotation') {
+                    const ma = board.annotations.find(a => a.id === contextMenu.annId)
+                    if (!ma) return null
+                    const code = annotationCode(ma)
+                    title = `#${code} · ${ma.title || ma.category}`
+                    const locked = isLayerLocked(ma.layer)
+                    items.push(item('copyCode', `${t('codeCopy')} #${code}`, async () => {
+                      const ok = await copyTextToClipboard(`#${code}`)
+                      toastNow(ok ? t('codeCopied', { code: `#${code}` }) : t('copyFailed'))
+                    }))
+                    items.push(item('copyId', t('codeCopyFull'), async () => {
+                      const ok = await copyTextToClipboard(ma.id)
+                      toastNow(ok ? t('idCopied', { id: ma.id }) : t('copyFailed'))
+                    }))
+                    if (!locked) {
+                      items.push(item('linkSource', t('contextLinkSource'), () => { setLinkPick({ id: ma.id, role: 'source' }); setTool('select') }))
+                      items.push(item('linkTarget', t('contextLinkTarget'), () => { setLinkPick({ id: ma.id, role: 'target' }); setTool('select') }))
+                    }
+                    if (isAreaShape(ma.shape)) items.push(item('enter', t('contextEnterSubregion'), () => enterScope(ma.id)))
+                    if (!locked) {
+                      const allTls = Array.isArray(R.current.board?.timelines) ? R.current.board.timelines : []
+                      const wantTlId = R.current.timelineId || ''
+                      const activeTl = allTls.find(x => x.id === wantTlId) ?? allTls[0] ?? null
+                      if (activeTl) {
+                        const already = (activeTl.items ?? []).some(x => x.annotationId === ma.id)
+                        items.push(item('addTl', t('contextAddTimeline', { title: activeTl.title || '时间轴' }), () => addToTimeline(activeTl.id, ma.id), { disabled: already }))
+                      } else {
+                        items.push(item('newTl', t('contextNewTimeline'), () => createTimeline(ma.id)))
+                      }
+                      items.push(item('copy', t('contextCopy'), () => { clipboardRef.current = clone(ma); toastNow(t('toastCopied')) }))
+                      items.push(item('cut', t('contextCut'), () => { clipboardRef.current = clone(ma); deleteAnnotation(ma.id); toastNow(t('toastCut')) }))
+                      items.push(item('del', t('contextDelete'), () => deleteAnnotation(ma.id), { danger: true }))
+                    }
+                  } else if (contextMenu.kind === 'linkSegment') {
+                    const ml = (board.links ?? []).find(l => l.id === contextMenu.linkId)
+                    if (!ml) return null
+                    title = `${t('linkSection')} · ${ml.label || t('linkDefaultLabel')}`
+                    items.push(item('addWp', t('contextAddWaypoint'), () => {
+                      updateLinkById(ml.id, (l) => {
+                        const wps = Array.isArray(l.waypoints) ? l.waypoints.slice() : []
+                        wps.splice(Math.max(0, Math.min(wps.length, contextMenu.segmentIndex)), 0, { x: contextMenu.wx, y: contextMenu.wy })
+                        l.waypoints = wps
+                      }, { undoable: true })
+                      setSelectedLinkId(ml.id)
+                    }))
+                    items.push(item('selLink', t('linkSection'), () => setSelectedLinkId(ml.id)))
+                    items.push(item('graphOnly', t('linkGraphOnlyTag'), () => updateLinkById(ml.id, (l) => { l.physical = false }, { undoable: true })))
+                    items.push(item('delLink', t('delete'), () => { commitBoard((b) => { b.links = (b.links ?? []).filter(l => l.id !== ml.id) }, { undoable: true }); setSelectedLinkId('') }, { danger: true }))
+                  } else if (contextMenu.kind === 'linkWaypoint') {
+                    const ml = (board.links ?? []).find(l => l.id === contextMenu.linkId)
+                    if (!ml) return null
+                    title = `${t('linkSection')} · ${ml.label || t('linkDefaultLabel')}`
+                    items.push(item('delWp', t('contextRemoveWaypoint'), () => {
+                      updateLinkById(ml.id, (l) => { l.waypoints = (l.waypoints ?? []).filter((_, i) => i !== contextMenu.index); if (l.waypoints.length === 0) delete l.waypoints }, { undoable: true })
+                    }, { danger: true }))
+                    items.push(item('selLink', t('linkSection'), () => setSelectedLinkId(ml.id)))
+                  } else if (contextMenu.kind === 'canvas') {
+                    if (clipboardRef.current) items.push(item('paste', t('contextPaste'), pasteClipboard))
+                  }
+                  if (items.length === 0) return null
+                  return h('div', { className: 'pan-context-menu', style: { left: `${contextMenu.x}px`, top: `${contextMenu.y}px` }, onContextMenu: (ev) => ev.preventDefault() },
+                    title ? h('div', { className: 'pan-ctx-title' }, title) : null,
+                    items,
+                  )
+                })() : null,
                 bgState.loading ? h('div', { className: 'pan-bg-msg' }, t('loadingImage')) : null,
                 bgState.failed ? h('div', { className: 'pan-bg-msg' }, t('imageFailed')) : null,
                 h('div', { className: 'pan-coords', ref: coordRef }),
@@ -3531,28 +4320,40 @@ window.__ModuleLoader__.load({
               ),
               (() => {
                 const views = timelineViews
-                if (views.length === 0) return h('div', { className: 'pan-timeline-empty' }, t(scopeId !== '' || allTimelineViews.length > 0 ? 'timelineEmptyInScope' : 'timelineEmpty'))
+                const createBtn = h('button', { className: 'pan-btn', style: { height: '24px', padding: '0 8px', fontSize: '11px' }, onClick: () => createTimeline(selectedAnn ? selectedAnn.id : '') }, t('timelineNew'))
+                if (views.length === 0) return h('div', { className: 'pan-timeline-empty' }, createBtn, ' ', t('timelineEmpty'))
                 const view = activeTimeline ?? views[0]
-                // freeze the span while a bar drag is active so bars do not rescale under the pointer
+                const tObj = (board.timelines ?? []).find(x => x.id === view.id)
                 const span = timelineDragRef.current ? Math.max(8, timelineDragRef.current.span) : Math.max(8, Math.ceil((view.end + 1) * 2) / 2)
                 const step = span <= 12 ? 1 : span <= 30 ? 2 : span <= 60 ? 5 : 10
                 const ticks = []
                 for (let sv = 0; sv <= span + 0.001; sv += step) ticks.push(sv)
                 const pct = (sec) => `${Math.max(0, Math.min(100, (sec / span) * 100))}%`
+                const areaAnns = board.annotations.filter(a => isAreaShape(a.shape))
                 return h('div', { className: 'pan-timeline' },
                   h('div', { className: 'pan-timeline-head' },
                     h('span', { className: 'pan-sec-title', style: { margin: 0 } }, t('timelinePanel')),
-                    h('select', { className: 'pan-select', style: { height: '24px', fontSize: '11px', maxWidth: '240px', width: 'auto' }, value: view.id, onChange: (e) => {
+                    h('select', { className: 'pan-select', style: { height: '24px', fontSize: '11px', maxWidth: '220px', width: 'auto' }, value: view.id, onChange: (e) => {
                       const rid = e.target.value
-                      setTimelineRegionId(rid)
-                      const ridAnn = R.current.board?.annotations?.find(a => a.id === rid)
-                      if (ridAnn && (ridAnn.parentId || '') === (R.current.scopeId || '')) setSelectedId(rid)
-                      setTool('select')
-                    } }, views.map(v => h('option', { key: v.id, value: v.id }, `⏱ ${v.title}（${v.count}）`))),
+                      if (rid === '__new__') { createTimeline(selectedAnn ? selectedAnn.id : ''); return }
+                      setTimelineId(rid)
+                      setTimelineCollapsed(false)
+                    } },
+                      views.map(v => h('option', { key: v.id, value: v.id }, `⏱ ${v.title}（${v.count}）`)),
+                      h('option', { value: '__new__' }, t('timelineNew')),
+                    ),
+                    h('input', { className: 'pan-input', style: { height: '24px', width: '130px', fontSize: '11px' }, placeholder: t('timelineTitlePlaceholder'), value: tObj?.title ?? view.title, onFocus: () => pushUndoPoint(), onChange: (e) => updateTimelineMeta(view.id, { title: e.target.value }) }),
+                    h('input', { className: 'pan-input', style: { height: '24px', width: '170px', fontSize: '11px' }, placeholder: t('timelineDescPlaceholder'), value: tObj?.description ?? '', onFocus: () => pushUndoPoint(), onChange: (e) => updateTimelineMeta(view.id, { description: e.target.value }) }),
+                    h('select', { className: 'pan-select', style: { height: '24px', fontSize: '11px', maxWidth: '170px', width: 'auto' }, title: t('timelineRegionLink'), value: tObj?.regionId ?? '', onChange: (e) => updateTimelineMeta(view.id, { regionId: e.target.value === '' ? '' : e.target.value }, { undoable: true }) },
+                      h('option', { value: '' }, t('timelineRegionNone')),
+                      areaAnns.map(a => h('option', { key: a.id, value: a.id }, `${a.title || a.category}（#${annotationCode(a)}）`)),
+                    ),
+                    h('button', { className: 'pan-btn', style: { height: '24px', padding: '0 8px', fontSize: '11px' }, disabled: !selectedAnn || view.timed.some(x => x.id === selectedAnn.id), title: t('timelineAddSelectedHint'), onClick: () => { if (selectedAnn) addToTimeline(view.id, selectedAnn.id) } }, t('timelineAddSelected')),
                     h('span', { className: 'pan-hint' }, t('timelineTotal', { n: fmtT(view.end) })),
                     h('button', { className: 'pan-btn', style: { height: '24px', padding: '0 8px', fontSize: '11px' }, title: t('timelineAutoHint'), onClick: () => autoScheduleTimeline(view) }, t('timelineAuto')),
-                    h('span', { className: 'pan-hint' }, t('timelineDragHint')),
+                    h('button', { className: 'pan-btn danger', style: { height: '24px', padding: '0 8px', fontSize: '11px' }, onClick: () => deleteTimeline(view.id) }, t('timelineDelete')),
                     h('div', { className: 'pan-spacer' }),
+                    h('span', { className: 'pan-hint' }, t('timelineDragHint')),
                     h('button', { className: 'pan-btn', style: { height: '24px', padding: '0 8px', fontSize: '11px' }, onClick: () => setTimelineCollapsed(v => !v) }, timelineCollapsed ? t('timelineExpand') : t('timelineCollapse')),
                   ),
                   timelineCollapsed ? null : h('div', { className: 'pan-timeline-body', ref: timelineBodyRef },
@@ -3561,24 +4362,31 @@ window.__ModuleLoader__.load({
                     ),
                     h('div', { className: 'pan-timeline-track' },
                       view.timed.map(ann => {
-                        const left = (Number(ann.time.start) / span) * 100
-                        const width = Math.max(1.5, (Number(ann.time.duration) / span) * 100)
+                        const left = (ann.start / span) * 100
+                        const width = Math.max(1.5, (ann.duration / span) * 100)
                         const isSel = ann.id === selectedId
                         return h('div', {
-                          key: ann.id, className: `pan-bar${isSel ? ' active' : ''}`,
-                          title: `${ann.title} · ${timeSpanText(ann.time)} · ${t('timelineDragHint')}`,
+                          key: ann.itemId, className: `pan-bar${isSel ? ' active' : ''}`,
+                          title: `${ann.title} · ${timeSpanText({ start: ann.start, duration: ann.duration })}${ann.timelineNote ? ` · ${ann.timelineNote}` : ''} · ${t('timelineDragHint')}`,
                           style: { left: `${left}%`, width: `${width}%`, background: ann.color || '#64b5f6' },
-                          onPointerDown: (e) => startTimelineDrag(e, view, span, ann.id, 'move'),
+                          onPointerDown: (e) => startTimelineDrag(e, view, span, ann.itemId, 'move'),
                         },
-                          h('span', { className: 'pan-bar-label' }, ann.title || ann.category),
-                          h('span', { className: 'pan-bar-handle', onPointerDown: (e) => startTimelineDrag(e, view, span, ann.id, 'resize') }),
+                          h('span', { className: 'pan-bar-label' }, `${ann.title || ann.category}${ann.timelineNote ? ` · ${ann.timelineNote}` : ''}`),
+                          h('span', { className: 'pan-bar-handle', onPointerDown: (e) => startTimelineDrag(e, view, span, ann.itemId, 'resize') }),
                         )
                       }),
-                      view.timed.length === 0 ? h('span', { className: 'pan-timeline-empty-hint' }, view.untimed.length > 0 ? t('timelineNoTimed', { n: view.untimed.length }) : t('timelineNoItems')) : null,
+                      view.timed.length === 0 ? h('span', { className: 'pan-timeline-empty-hint' }, t('timelineNoItems')) : null,
                     ),
-                    view.untimed.length > 0 ? h('div', { className: 'pan-timeline-untimed' },
-                      h('span', { className: 'pan-hint' }, `${t('timelineUntimed')}：`),
-                      view.untimed.map(ann => h('button', { key: ann.id, className: 'pan-chip', title: ann.description || ann.title, onClick: () => { revealAnnotation(ann.id); setTool('select') } }, `${ann.title || ann.category} +`)),
+                    view.timed.length > 0 ? h('div', { className: 'pan-timeline-items' },
+                      h('div', { className: 'pan-hint', style: { marginBottom: '2px' } }, t('timelineItemsTitle', { n: view.timed.length })),
+                      view.timed.map(ann => h('div', { key: ann.itemId, className: 'pan-timeline-item' },
+                        h('span', { style: { width: '8px', height: '8px', borderRadius: '50%', background: ann.color || '#64b5f6', flex: 'none' } }),
+                        h('button', { className: 'pan-timeline-item-title', title: `${ann.title}（${ann.id}）`, onClick: () => { if (R.current.viewOnly) return; revealAnnotation(ann.id); setTool('select') } }, `${ann.title || ann.category} #${annotationCode(ann)}`),
+                        h(NumInput, { value: ann.start, step: 0.5, onFocus: () => pushUndoPoint(), onChange: (v) => updateTimelineItemField(view.id, ann.itemId, { start: Math.max(0, Number(v) || 0) }) }),
+                        h(NumInput, { value: ann.duration, step: 0.5, onFocus: () => pushUndoPoint(), onChange: (v) => updateTimelineItemField(view.id, ann.itemId, { duration: Math.max(0.1, Number(v) || 3) }) }),
+                        h('input', { className: 'pan-input', style: { flex: '1 1 auto', minWidth: '80px' }, placeholder: t('timelineNotePlaceholder'), value: ann.timelineNote ?? '', onFocus: () => pushUndoPoint(), onChange: (e) => updateTimelineItemField(view.id, ann.itemId, { note: e.target.value }) }),
+                        h('button', { className: 'pan-btn', style: { height: '22px', padding: '0 6px', fontSize: '11px' }, onClick: () => removeFromTimeline(view.id, ann.itemId) }, '×'),
+                      )),
                     ) : null,
                   ),
                 )
@@ -3618,12 +4426,24 @@ window.__ModuleLoader__.load({
                   h('label', { className: 'pan-row', style: { fontSize: '12px' } }, h('input', { type: 'checkbox', checked: selectedLink.bidirectional === true, onChange: (e) => updateSelectedLink((l) => { l.bidirectional = e.target.checked }, { undoable: true }) }), t('linkBidirectional')),
                   h('label', { className: 'pan-row', style: { fontSize: '12px' } }, h('input', { type: 'checkbox', checked: selectedLink.dashed === true, onChange: (e) => updateSelectedLink((l) => { l.dashed = e.target.checked }, { undoable: true }) }), t('linkDashed')),
                 ),
+                h('div', { style: { display: 'flex', flexDirection: 'column', gap: '4px' } },
+                  h('label', { className: 'pan-row', style: { fontSize: '12px' } },
+                    h('input', { type: 'checkbox', checked: selectedLink.physical !== false, onChange: (e) => updateSelectedLink((l) => { l.physical = e.target.checked }) }),
+                    t('linkPhysical'),
+                  ),
+                  h('p', { className: 'pan-hint' }, t('linkPhysicalHint')),
+                  (selectedLink.waypoints ?? []).length > 0 ? h('div', null,
+                    h('p', { className: 'pan-hint' }, t('linkWaypointsHint', { n: (selectedLink.waypoints ?? []).length })),
+                    h('button', { className: 'pan-btn', style: { alignSelf: 'flex-start', marginTop: '3px' }, onClick: () => updateSelectedLink((l) => { delete l.waypoints }) }, t('linkClearWaypoints')),
+                  ) : null,
+                ),
                 h('p', { className: 'pan-hint' }, t('linkMeaningHint')),
                 h('div', { className: 'pan-hint', style: { overflowWrap: 'anywhere' } },
                   h('div', null, `${t('aId')}: ${selectedLink.id}`),
                   h('div', null, `${t('aCreated')}: ${selectedLink.updatedAt ?? ''}`),
                 ),
               ) : selectedAnn === null ? h('div', { className: 'pan-empty' },
+                viewOnly ? h('p', { className: 'pan-hint', style: { marginBottom: '8px', color: '#ffd166' } }, t('viewModeHint')) : null,
                 h('div', { style: { marginBottom: '6px' } }, t('noSelection')),
                 h('p', { className: 'pan-hint', style: { marginBottom: '6px' } }, t('selectHint')),
                 h('p', { className: 'pan-hint', style: { marginBottom: '6px' } }, t('hintLine1')),
@@ -3649,9 +4469,6 @@ window.__ModuleLoader__.load({
                           for (const f of newCat.fields ?? []) nextProps[f.key] = oldProps[f.key] !== undefined ? oldProps[f.key] : f.default
                         }
                         ann.props = nextProps
-                        // category role: timeline_region categories auto flag area annotations as timeline regions
-                        if (newCat && newCat.role === 'timeline_region' && isAreaShape(ann.shape)) ann.timelineRegion = true
-                        else if (oldCat && oldCat.role === 'timeline_region' && (!newCat || newCat.role !== 'timeline_region')) delete ann.timelineRegion
                       })
                     } }, extCats.map(c => h('option', { key: c.id, value: c.id }, `${c.glyph} ${c.name}`))),
                   ),
@@ -3713,59 +4530,43 @@ window.__ModuleLoader__.load({
                     parentOptions.map(a => h('option', { key: a.id, value: a.id }, `${a.title || a.category}（${a.id.slice(-6)}）`)),
                   )),
                 ),
-                // ── timeline dimension section ──
-                h('div', { className: 'pan-sec-title' }, h('span', null, t('timelineSection')), selectedAnn.time ? h('span', { className: 'pan-chip' }, timeSpanText(selectedAnn.time)) : null),
-                isAreaShape(selectedAnn.shape) ? h('label', { className: 'pan-row', style: { fontSize: '12px' } },
-                  h('input', { type: 'checkbox', checked: selectedAnn.timelineRegion === true, onChange: (e) => {
-                    const on = e.target.checked
-                    const regionId = selectedAnn.id
-                    updateSelected((ann, b) => {
-                      if (on) {
-                        ann.timelineRegion = true
-                        delete ann.time
-                        // every annotation whose anchor is inside this new timeline region gets a time dimension
-                        const inside = (other) => other.id !== ann.id && other.timelineRegion !== true
-                          && pointInShape(ann.shape, shapeAnchor(other.shape).x, shapeAnchor(other.shape).y)
-                          && timelineRegionFor(other, b)?.id === ann.id
-                        let cursor = 0
-                        for (const other of b.annotations) {
-                          if (!inside(other)) continue
-                          if (other.time && Number(other.time.duration) > 0) cursor = Math.max(cursor, Number(other.time.start) + Number(other.time.duration))
-                        }
-                        for (const other of b.annotations) {
-                          if (!inside(other)) continue
-                          if (other.time && Number(other.time.duration) > 0) continue
-                          other.time = { start: round2(cursor), duration: 3 }
-                          cursor += 3
-                        }
-                      } else {
-                        delete ann.timelineRegion
-                      }
-                    }, { undoable: true })
-                    if (on) setTimelineRegionId(regionId)
-                  } }),
-                  t('timelineRegionToggle'),
-                ) : null,
-                (selectedAnn.timelineRegion === true && isAreaShape(selectedAnn.shape))
-                  ? h('p', { className: 'pan-hint' }, t('timelineRegionHint', { n: (allTimelineViews.find(v => v.id === selectedAnn.id)?.count) ?? 0 }))
-                  : selContainingRegion
-                    ? h('div', null,
-                      h('p', { className: 'pan-hint' }, t('timelineInRegion', { name: selContainingRegion.title || selContainingRegion.id })),
-                      selectedAnn.time
-                        ? h('div', { className: 'pan-grid2' },
-                          h(Field, { label: t('timelineStart') }, h(NumInput, { value: selectedAnn.time.start, step: 0.5, onFocus: () => pushUndoPoint(), onChange: (v) => updateSelected((ann) => { ann.time = { start: Math.max(0, round2(v)), duration: Number(ann.time?.duration) || 3 } }) })),
-                          h(Field, { label: t('timelineDuration') }, h(NumInput, { value: selectedAnn.time.duration, step: 0.5, onFocus: () => pushUndoPoint(), onChange: (v) => updateSelected((ann) => { ann.time = { start: Number(ann.time?.start) || 0, duration: Math.max(0.1, round2(v)) } }) })),
-                        )
-                        : h('button', { className: 'pan-btn', style: { alignSelf: 'flex-start' }, onClick: () => {
-                          const start = nextTimeStartFor(selContainingRegion, board)
-                          updateSelected((ann) => { ann.time = { start, duration: 3 } }, { undoable: true })
-                        } }, t('timelineAddTime')),
-                      selectedAnn.time ? h('button', { className: 'pan-btn', style: { alignSelf: 'flex-start', marginTop: '4px' }, onClick: () => updateSelected((ann) => { delete ann.time }, { undoable: true }) }, t('timelineClearTime')) : null,
+                // ── timeline references section (explicit references + notes) ──
+                h('div', { className: 'pan-sec-title' }, h('span', null, t('timelineRefsSection')),
+                  (() => {
+                    const refs = timelineRefsFor(board, selectedAnn.id)
+                    return refs.length > 0 ? h('span', { className: 'pan-chip' }, timeSpanText({ start: refs[0].start, duration: refs[0].duration })) : null
+                  })()),
+                (() => {
+                  const tls = Array.isArray(board.timelines) ? board.timelines : []
+                  if (tls.length === 0) {
+                    return h('div', null,
+                      h('p', { className: 'pan-hint' }, t('timelineRefsNone')),
+                      h('button', { className: 'pan-btn', style: { alignSelf: 'flex-start' }, onClick: () => createTimeline(selectedAnn.id) }, t('contextNewTimeline')),
                     )
-                    : h('div', null,
-                      h('p', { className: 'pan-hint' }, selectedAnn.time ? t('timelineOutsideHasTime') : t('timelineOutside')),
-                      selectedAnn.time ? h('button', { className: 'pan-btn', style: { alignSelf: 'flex-start' }, onClick: () => updateSelected((ann) => { delete ann.time }, { undoable: true }) }, t('timelineClearTime')) : null,
-                    ),
+                  }
+                  return h('div', { style: { display: 'flex', flexDirection: 'column', gap: '5px' } },
+                    tls.map(tl => {
+                      const it = (tl.items ?? []).find(x => x.annotationId === selectedAnn.id)
+                      if (!it) {
+                        return h('div', { key: tl.id, className: 'pan-row' },
+                          h('span', { style: { fontSize: '11px', flex: '1 1 auto', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, `⏱ ${tl.title || '时间轴'}`),
+                          h('button', { className: 'pan-btn', style: { height: '22px', padding: '0 6px', fontSize: '11px' }, onClick: () => addToTimeline(tl.id, selectedAnn.id) }, t('timelineAddToTimeline')),
+                        )
+                      }
+                      return h('div', { key: tl.id, style: { border: '0.5px solid var(--dsw-alias-border-l1)', borderRadius: '6px', padding: '5px', display: 'flex', flexDirection: 'column', gap: '4px' } },
+                        h('div', { className: 'pan-row' },
+                          h('span', { style: { fontSize: '11px', flex: '1 1 auto' } }, `⏱ ${tl.title || '时间轴'}`),
+                          h('button', { className: 'pan-btn', style: { height: '22px', padding: '0 6px', fontSize: '11px' }, onClick: () => removeFromTimeline(tl.id, it.id) }, t('timelineRemoveRef')),
+                        ),
+                        h('div', { className: 'pan-grid2' },
+                          h(Field, { label: t('timelineStart') }, h(NumInput, { value: it.start, step: 0.5, onFocus: () => pushUndoPoint(), onChange: (v) => updateTimelineItemField(tl.id, it.id, { start: Math.max(0, Number(v) || 0) }) })),
+                          h(Field, { label: t('timelineDuration') }, h(NumInput, { value: it.duration, step: 0.5, onFocus: () => pushUndoPoint(), onChange: (v) => updateTimelineItemField(tl.id, it.id, { duration: Math.max(0.1, Number(v) || 3) }) })),
+                        ),
+                        h('input', { className: 'pan-input', placeholder: t('timelineNotePlaceholder'), value: it.note ?? '', onFocus: () => pushUndoPoint(), onChange: (e) => updateTimelineItemField(tl.id, it.id, { note: e.target.value }) }),
+                      )
+                    }),
+                  )
+                })(),
                 // ── offset direction indicator section (any annotation) ──
                 h('div', { className: 'pan-sec-title' }, h('span', null, t('offsetSection')), selectedAnn.offset ? h('span', { className: 'pan-chip' }, offsetShortText(selectedAnn.offset, grid)) : null),
                 h('label', { className: 'pan-row', style: { fontSize: '12px' } },
@@ -3817,31 +4618,51 @@ window.__ModuleLoader__.load({
                         h('button', { className: `pan-btn${linkDir === 'out' ? ' active' : ''}`, style: { height: '24px', fontSize: '11px', padding: '0 7px' }, onClick: () => setLinkDir('out') }, t('linkDirOut')),
                         h('button', { className: `pan-btn${linkDir === 'in' ? ' active' : ''}`, style: { height: '24px', fontSize: '11px', padding: '0 7px' }, onClick: () => setLinkDir('in') }, t('linkDirIn')),
                       ),
-                      h('div', { className: 'pan-row' },
-                        h('select', { className: 'pan-select', style: { flex: '1 1 auto', maxWidth: 'none', minWidth: 0, width: 'auto' }, value: others.some(a => a.id === linkTargetId) ? linkTargetId : '', onChange: (e) => setLinkTargetId(e.target.value) },
-                          h('option', { value: '' }, t('linkPickTargetOption')),
-                          others.map(a => h('option', { key: a.id, value: a.id }, a.title || a.category)),
-                        ),
-                        h('button', { className: 'pan-btn', disabled: !others.some(a => a.id === linkTargetId), onClick: () => {
-                          if (!others.some(a => a.id === linkTargetId)) return
-                          const fromId = linkDir === 'in' ? linkTargetId : selectedAnn.id
-                          const toId = linkDir === 'in' ? selectedAnn.id : linkTargetId
+                      (() => {
+                        const q = linkTargetQuery.trim().toLowerCase()
+                        const target = others.find(a => a.id === linkTargetId) ?? null
+                        const matches = others.filter(a => {
+                          if (q === '') return true
+                          return [a.title ?? '', a.id, annotationCode(a), a.category].join(' ').toLowerCase().includes(q)
+                        }).slice(0, 60)
+                        const addLink = () => {
+                          if (!target) return
+                          const fromId = linkDir === 'in' ? target.id : selectedAnn.id
+                          const toId = linkDir === 'in' ? selectedAnn.id : target.id
                           const existing = (board.links ?? []).find(l => l.from === fromId && l.to === toId)
                           if (existing) {
                             setLinkTargetId('')
+                            setLinkTargetQuery('')
                             setSelectedLinkId(existing.id)
                             return
                           }
                           const link = {
                             id: makeLinkIdClient(), from: fromId, to: toId,
-                            label: '', description: '', color: '#ffd166', bidirectional: false, dashed: false,
+                            label: '', description: '', color: '#ffd166', bidirectional: false, dashed: false, physical: true,
                             author: 'manual', createdAt: nowIso(), updatedAt: nowIso(),
                           }
                           commitBoard((b) => { b.links = Array.isArray(b.links) ? b.links : []; b.links.push(link) }, { undoable: true })
                           setLinkTargetId('')
+                          setLinkTargetQuery('')
                           toastNow(t('toastLinkAdded'))
-                        } }, t('linkAdd')),
-                      ),
+                        }
+                        return h('div', { className: 'pan-link-picker' },
+                          h('input', { className: 'pan-input', placeholder: t('linkTargetSearchPlaceholder'), value: linkTargetQuery, onChange: (e) => setLinkTargetQuery(e.target.value) }),
+                          target ? h('div', { className: 'pan-hint' }, t('linkTargetSelected', { name: `#${annotationCode(target)} ${target.title || target.category}` })) : null,
+                          h('div', { className: 'pan-link-picker-list' },
+                            matches.length === 0
+                              ? h('span', { className: 'pan-hint' }, t('linkNoMatches'))
+                              : matches.map(a => h('button', {
+                                  key: a.id, type: 'button', className: `pan-link-picker-opt${a.id === linkTargetId ? ' active' : ''}`,
+                                  onClick: () => setLinkTargetId(a.id),
+                                },
+                                  h('span', { className: 'pan-code' }, `#${annotationCode(a)}`),
+                                  h('span', { style: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', flex: '1 1 auto' } }, a.title || a.category),
+                                )),
+                          ),
+                          h('button', { className: 'pan-btn', disabled: !target, onClick: addLink }, t('linkAdd')),
+                        )
+                      })(),
                     ) : null,
                   )
                 })(),
@@ -4664,7 +5485,9 @@ window.__ModuleLoader__.load({
             h('div', { className: 'pan-row', style: { gap: '12px', flexWrap: 'wrap' } },
               h('label', { className: 'pan-row', style: { fontSize: '12px' } }, h('input', { type: 'checkbox', checked: selectedLink.bidirectional === true, onChange: (e) => updateLinkGraph(selectedLink.id, (l) => { l.bidirectional = e.target.checked }) }), t('linkBidirectional')),
               h('label', { className: 'pan-row', style: { fontSize: '12px' } }, h('input', { type: 'checkbox', checked: selectedLink.dashed === true, onChange: (e) => updateLinkGraph(selectedLink.id, (l) => { l.dashed = e.target.checked }) }), t('linkDashed')),
+              h('label', { className: 'pan-row', style: { fontSize: '12px' } }, h('input', { type: 'checkbox', checked: selectedLink.physical !== false, onChange: (e) => updateLinkGraph(selectedLink.id, (l) => { l.physical = e.target.checked }) }), t('linkPhysical')),
             ),
+            (selectedLink.waypoints ?? []).length > 0 ? h('p', { className: 'pan-hint' }, t('linkWaypointsHint', { n: (selectedLink.waypoints ?? []).length })) : null,
             h('div', { className: 'pan-row', style: { flexWrap: 'wrap' } },
               h('button', { className: 'pan-btn', onClick: () => swapLinkGraph(selectedLink.id) }, t('linkSwap')),
               h('button', { className: 'pan-btn danger', onClick: () => deleteLinkGraph(selectedLink.id) }, t('delete')),
@@ -4727,6 +5550,80 @@ window.__ModuleLoader__.load({
       return GraphPage
     }
 
+    function createImagePresetPanel({ t }) {
+      function ImagePresetPanel(props) {
+        const info = typeof props?.useTabInfo === 'function' ? props.useTabInfo() : null
+        const params = info?.tab?.navigation?.params ?? {}
+        const imageUrl = typeof params.url === 'string' ? params.url : ''
+        const imageName = typeof params.name === 'string' && params.name !== '' ? params.name : 'image.png'
+        const imagePath = typeof params.path === 'string' ? params.path : ''
+        const [extensions, setExtensions] = useState([])
+        const [form, setForm] = useState({ id: '', title: '', description: '', extension: 'generic' })
+        const [status, setStatus] = useState('')
+        const [busy, setBusy] = useState(false)
+        const [imgError, setImgError] = useState(false)
+        useEffect(() => {
+          let alive = true
+          Promise.resolve().then(() => getJson('extensions')).then(data => {
+            if (alive && Array.isArray(data?.extensions)) setExtensions(data.extensions)
+          }).catch(() => { /* extension list optional */ })
+          return () => { alive = false }
+        }, [])
+        const createBoard = async () => {
+          const id = form.id.trim()
+          if (id === '') { setStatus(t('imagePresetIdRequired')); return }
+          if (!imageUrl) { setStatus(t('imagePresetNoImage')); return }
+          setBusy(true)
+          setStatus(t('imagePresetCreating'))
+          try {
+            const resp = await fetch(imageUrl, { credentials: 'same-origin' })
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`)
+            const blob = await resp.blob()
+            const dataUrl = await new Promise((resolve, reject) => {
+              const fr = new FileReader()
+              fr.onload = () => resolve(fr.result)
+              fr.onerror = () => reject(new Error('read failed'))
+              fr.readAsDataURL(blob)
+            })
+            const title = form.title.trim() || id
+            await postJson('projects/create', {
+              project: id, title, description: form.description,
+              extension: form.extension || 'generic', width: 1280, height: 720,
+            })
+            await postJson('background', { project: id, filename: imageName || 'image.png', dataUrl, fitCanvas: true })
+            setStatus(t('imagePresetDone', { id }))
+          } catch (error) {
+            setStatus(t('imagePresetFailed', { message: error instanceof Error ? error.message : String(error) }))
+          }
+          setBusy(false)
+        }
+        const extList = extensions.length > 0 ? extensions : [{ id: 'generic', name: '通用平面标注', base: true }]
+        return h('div', { className: 'pan-image-preset' },
+          h('style', null, CSS_TEXT),
+          h('div', { className: 'pan-sec-title', style: { margin: 0 } }, h('span', null, t('imagePresetHeading'))),
+          h('p', { className: 'pan-hint', style: { margin: 0 } }, t('imagePresetIntro')),
+          imageUrl ? h('img', { src: imageUrl, alt: imageName, onError: () => setImgError(true) }) : h('p', { className: 'pan-hint' }, t('imagePresetNoImage')),
+          imgError ? h('p', { className: 'pan-hint' }, t('imagePresetNoImage')) : null,
+          imageUrl ? h('div', { className: 'pan-hint' }, `${imageName}${imagePath ? ` · ${imagePath}` : ''}`) : null,
+          h('div', { className: 'pan-grid2' },
+            h('label', { style: { display: 'flex', flexDirection: 'column', gap: '4px' } }, t('imagePresetFieldId'),
+              h('input', { className: 'pan-input', value: form.id, placeholder: 'my-board', onChange: (e) => setForm(f => ({ ...f, id: e.target.value })) })),
+            h('label', { style: { display: 'flex', flexDirection: 'column', gap: '4px' } }, t('imagePresetFieldTitle'),
+              h('input', { className: 'pan-input', value: form.title, onChange: (e) => setForm(f => ({ ...f, title: e.target.value })) })),
+          ),
+          h('label', { style: { display: 'flex', flexDirection: 'column', gap: '4px' } }, t('imagePresetFieldDesc'),
+            h('input', { className: 'pan-input', value: form.description, onChange: (e) => setForm(f => ({ ...f, description: e.target.value })) })),
+          h('label', { style: { display: 'flex', flexDirection: 'column', gap: '4px' } }, t('imagePresetFieldTemplate'),
+            h('select', { className: 'pan-select', value: form.extension, onChange: (e) => setForm(f => ({ ...f, extension: e.target.value })) },
+              extList.map(ex => h('option', { key: ex.id, value: ex.id }, ex.base ? `${ex.name}（基础模板）` : `${ex.name}（${ex.id}）`)))),
+          h('div', { className: 'pan-row' },
+            h('button', { className: 'pan-btn primary', disabled: busy || !imageUrl, onClick: () => { void createBoard() } }, busy ? t('imagePresetCreating') : t('imagePresetCreate'))),
+          status ? h('p', { className: 'pan-hint', style: { whiteSpace: 'pre-wrap', margin: 0 } }, status) : null,
+        )
+      }
+      return ImagePresetPanel
+    }
+
     function apply(ctx) {
       const locale = ctx.get('locale')
       let translate = (key, values) => fill(DICT_ZH[key] ?? key, values)
@@ -4772,6 +5669,45 @@ window.__ModuleLoader__.load({
         key: GRAPH_PANEL_ID,
         locale: NS,
       }, GraphPage)), 'plane-annot: graph page')
+
+      // optional integration: right-side image-preset panel + image context menu (only when the host provides these services)
+      try {
+        const ImagePresetPanel = createImagePresetPanel({ t: translate })
+        const TAB_ID = 'dsh-plane-annot/image-preset'
+        const TAB_KIND = 'plane-annot-image-preset'
+        if (typeof ctx.inject === 'function') {
+          ctx.inject(['contextMenus', 'sidebarRightTabs', 'sidebarRight'], (scope) => {
+            if (scope.sidebarRightTabs && scope.slots) {
+              scope.effect(() => scope.sidebarRightTabs.register({
+                id: TAB_ID, kind: TAB_KIND, multiple: true, keepMounted: false,
+                title: () => translate('imagePresetTabTitle'),
+              }), 'plane-annot: image preset tab type')
+              scope.effect(() => scope.slots.inject('sidebar.right.pane.tab', () => scope.slots.register({
+                name: 'sidebar.right.pane.tab', key: TAB_ID, locale: NS,
+              }, ImagePresetPanel)), 'plane-annot: image preset tab body')
+            }
+            if (scope.contextMenus && scope.sidebarRight) {
+              scope.effect(() => scope.contextMenus.register({
+                id: 'dsh-plane-annot.image-preset', target: 'image', order: 150,
+                resolve(target) {
+                  return [{
+                    id: 'new-board-from-image',
+                    label: translate('imagePresetMenu'),
+                    run: () => {
+                      scope.sidebarRight.openTab(TAB_KIND, {
+                        params: {
+                          url: target?.url, name: target?.name, mediaType: target?.mediaType,
+                          path: target?.path, sessionId: target?.sessionId,
+                        },
+                      })
+                    },
+                  }]
+                },
+              }), 'plane-annot: image context menu')
+            }
+          })
+        }
+      } catch { /* optional right-side/image integration unavailable in this host */ }
     }
 
     return { inject: ['slots', 'locale'], apply }

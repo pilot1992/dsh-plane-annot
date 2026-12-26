@@ -20,7 +20,9 @@
 - **右侧检查器**：标题、类别、图层、颜色、详细说明、标签、几何坐标数值编辑、扩展字段（按类别 schema 渲染 text / textarea / number / boolean / select / color）、时间轴引用（起止时间 / 说明 / 移除）、偏移方向指示、子区域、箭头连线（搜索式目标选择器：按标识码 / 标题 / id 过滤）。
 - **偏移方向指示（绑定在单条标注上）**：每个标注有自己的 `offset: {dx, dy, note?}`。箭头从标注锚点（点 = 点位；线 = 中点；区域 = 包围盒中心）画出；选中后画布上有金色方向块，**拖动方向块只改方向**，距离 / 角度 / 格数在检查器里用数值设置，并可填写**偏移说明 `note`** 写清这条偏移指代什么、什么在移动或被影响。偏移会显示在画布标签、Markdown、SVG 与 AI 输出里；缺少 `note` 时 `validate` 给出提醒。
 - **时间轴（独立数据，显式引用标注 + 说明）**：
-  - 时间轴独立于区域几何，不按“区域内全部标注”自动收集。页面底部时间轴面板支持「＋ 新建时间轴」，填写时间轴名称 / 说明（可选关联一个区域仅作视觉提示）；然后**只把需要的标注引用进时间轴**（选中标注后点「＋ 引用所选标注」、检查器里「引用进时间轴」、或右键标注加入当前时间轴），并给每条引用写时间轴说明 `note`。
+  - 时间轴独立于区域几何，不按“区域内全部标注”自动收集。页面底部时间轴面板支持「＋ 新建时间轴」，填写时间轴名称 / 说明，并可关联一个区域；然后**只把需要的标注引用进时间轴**（选中标注后点「＋ 引用所选标注」、检查器里「引用进时间轴」、或右键标注加入当前时间轴），并给每条引用写时间轴说明 `note`。
+  - **关联区域后的引用范围**：默认只能引用该区域内部的标注——包括区域内标注、以及内部标注的子区域内部标注（递归，按 `parentId` 和几何包含逐层嵌套）。时间轴面板里提供**层级选择器**：从区域开始逐层进入（`⌂ 区域 › 子区域 › …`），可随时引用当前层标注或「进入子级」继续深入；检查器里选中区域标注时也有「选择子级标注…」直接打开它的下一层。这样避免把区域内外所有标注混在一起难以辨认。
+  - **外部引用**：需要引用非子级标注（区域外标注，或其父级不在区域内的标注）时，必须在面板勾选「外部引用」（或在检查器点「作为外部引用」/右键「作为外部引用加入时间轴」），条目会保存 `external: true` 并在面板、摘要、Markdown 中标记为「外部引用」；未标记时服务端会拒绝并提示。时间轴不能引用关联区域自身。切换关联区域时会自动重算已有条目的内部 / 外部标记。
   - 同一区域里没被引用的标注保持恒定，不会进入时间轴。画布上被引用的标注标签显示其第一条引用时间，关联区域显示金色虚线框 + `⏱` 前缀。
   - 面板下方列出该时间轴引用的标注：可改开始时间 / 时长 / 说明、移除引用、点击标题跳到标注；轨道条形可拖动改开始（0.1s 吸附）、拖右侧改时长；「自动排时间」把条目按顺序背靠背排好；面板可收起（快捷键 `T`）。
   - 旧版数据里的 `timelineRegion` + `time` 读取时自动迁移为 `board.timelines`，只迁入真正带 `time` 的标注。
@@ -54,13 +56,13 @@
 - **读取**：先 `list_projects` / `get_board` / `list_extensions` 看现状与类别字段；`summary` 给出整板可读摘要（含引用标注板、时间轴、箭头）；`list_annotations`、`get_annotation`、`list_links`、`timeline`、`list_references` 可过滤查看；`get_board` 若发现 `references`，应先读取被引用的标注板作为修改参考；`validate` 检查并返回错误 / 提醒。
 - **写入**：`add_annotation(s)`、`update_annotation` 直接写标注；`add_annotations` 批量写入，一条出错不影响其他条（返回逐条错误）。公共可选字段：
   - `offset`：`{dx, dy, note?}`（也接受 `{x, y}`、`{distance, angle}`、`{length, angle}`；角度 0=右、90=下、顺时针；`null` 移除）。`note` 为自由文本，说明偏移指代什么 / 什么在移动，建议填写。
-  - 时间轴成员不写在标注上：用 `add_timeline` 建时间轴，再用 `add_timeline_item` 显式引用标注（`{timelineId, annotationId, start?, duration?, note?}`），`update_timeline_item` 改时间 / 说明，`remove_timeline_item` 移除引用；旧字段 `time` / `timelineRegion` 仅用于旧数据迁移读取，新写入请勿使用。
+  - 时间轴成员不写在标注上：用 `add_timeline` 建时间轴，再用 `add_timeline_item` 显式引用标注（`{timelineId, annotationId, start?, duration?, note?, external?}`），`update_timeline_item` 改时间 / 说明 / `external`，`remove_timeline_item` 移除引用；关联区域后默认只能引用内部/子级内部标注，非子级标注需 `external: true`（外部引用）；旧字段 `time` / `timelineRegion` 仅用于旧数据迁移读取，新写入请勿使用。
   - 标注板引用用 `add_reference`（`target`=被引用项目 id、`note`=说明）、`update_reference`、`delete_reference`、`list_references`。
   - `parentId`：父区域标注 id（必须是区域形状，不能成环；`null` / 空串移回顶层）。`add_annotations` 可同批创建父区域 + 子标注：给父项一个唯一 `id`，后面子项的 `parentId` 引用它（父项写在子项之前）。
 - **删除**：`delete_annotation` 删除标注及其箭头、后代子标注与时间轴引用（返回 `removedChildren`）；`clear_annotations` 清空或按 `category` / `layer` 过滤清空（需 `confirm: true` 才能全部清空）。
 - **坐标**：像素原点左上、x 向右、y 向下；扩展 `grid` 定义格宽高，`convert_coords` 做像素 ↔ 格换算（角点像素 = 格 × 格宽；整数格的格中心 = `(tileX + 0.5) × 格宽`）。
 - **默认图层推断**：`rect` / `ellipse` / `polygon` → `regions`；`line` / `polyline` → `routes`；`note` 类别的点 → `notes`；其余点 → `objects`。
-- **校验**：`validate` 检查未知类别、缺必填属性、select 不在可选项、数字越界、几何无效、颜色格式、图层不存在、id 重复、type 与 shape.kind 不一致、offset 数值、parentId（父区域存在 / 区域形状 / 非自身 / 无循环）、时间轴（条目引用标注存在 / 不重复 / start≥0 / duration>0 / regionId 区域形状）、引用（非自身 / 不重复 / 不存在的标注板）、箭头端点 / physical / waypoints 等；提醒项（不算失败）：时间轴还没引用标注、被引用的标注板不存在、箭头语义与说明为空、偏移缺少 note、子标注锚点不在父区域内、physical=false 却带折点。
+- **校验**：`validate` 检查未知类别、缺必填属性、select 不在可选项、数字越界、几何无效、颜色格式、图层不存在、id 重复、type 与 shape.kind 不一致、offset 数值、parentId（父区域存在 / 区域形状 / 非自身 / 无循环）、时间轴（条目引用标注存在 / 不重复 / start≥0 / duration>0 / regionId 区域形状 / 关联区域后非子级标注必须 `external:true` / 不能引用区域自身）、引用（非自身 / 不重复 / 不存在的标注板）、箭头端点 / physical / waypoints 等；提醒项（不算失败）：时间轴还没引用标注、内部标注被标记 `external:true`、被引用的标注板不存在、箭头语义与说明为空、偏移缺少 note、子标注锚点不在父区域内、physical=false 却带折点。
 - **交付**：`export_bundle` 打包，对方用 `import_bundle` 导入为新项目；或直接读包里的 `AGENT_GUIDE.md` / `summary.txt` / `board.json`。
 
 ## 数据存储
@@ -88,8 +90,9 @@ plane-annot/
   - `props`：扩展类别 `fields` 定义的字段值（写入时缺省自动补默认值并校验）
   - `offset`：`{dx, dy, note?}`（像素；右 / 下为正）
   - `parentId`：父区域标注 id（子区域层级；坐标仍为全局像素）
-- `timelines[]`：`{id, title, description, color, regionId?, items: [{id, annotationId, start, duration, note}], author, createdAt, updatedAt}`
-  - 独立时间轴；`items` 显式引用标注（`annotationId`），`start` / `duration` 秒、`note` 为该条目的时间轴说明；`regionId` 仅关联区域作视觉提示，不影响成员
+- `timelines[]`：`{id, title, description, color, regionId?, items: [{id, annotationId, start, duration, note, external?}], author, createdAt, updatedAt}`
+  - 独立时间轴；`items` 显式引用标注（`annotationId`），`start` / `duration` 秒、`note` 为该条目的时间轴说明
+  - `regionId`：可选关联区域；关联后默认只能引用该区域内部的标注（含按 `parentId` / 几何包含逐层嵌套的子区域内部标注）；非子级标注的条目必须 `external: true`（外部引用）；不能引用区域自身；切换区域时自动重算已有条目
 - `references[]`：`{id, project, note, author, createdAt, updatedAt}`（被其它标注板引用的项目 id 与参考说明）
 - `links[]`：`{id, from, to, label, description, color, bidirectional, dashed, physical, waypoints?, author, createdAt, updatedAt}`
   - `from` / `to`：标注 id（必须存在、不能相同；删除标注时级联删除）
@@ -155,5 +158,5 @@ plane-annot/
 ## 安装与测试
 
 - 从仓库克隆后，在 DSH 里安装插件目录（`plugin_manager action=install_bundle` / `add`，或在 profile 中链接该目录）；插件配置 `cordis.patch.yml` 的 `rootDir` 决定标注板数据目录，按需修改。
-- 无 npm 运行时依赖；Node 20+ 可跑测试：`node test/host.test.mjs`（或 `npm test`）——**217 项测试全部通过**（扩展合并、标注 CRUD 与校验、时间轴 / 偏移 / 箭头连线、子区域层级、导出、Web 路由、压缩包导出导入往返、自定义扩展可移植、独立时间轴与旧数据迁移、标注板引用、物理箭头折点、手改 board 校验等）。
+- 无 npm 运行时依赖；Node 20+ 可跑测试：`node test/host.test.mjs`（或 `npm test`）——**236 项测试全部通过**（扩展合并、标注 CRUD 与校验、时间轴 / 偏移 / 箭头连线、子区域层级、导出、Web 路由、压缩包导出导入往返、自定义扩展可移植、独立时间轴与旧数据迁移、时间轴区域内部层级 + 外部引用、标注板引用、物理箭头折点、手改 board 校验等）。
 - 许可证：[MITNC](LICENSE)（MIT + No Claude）。

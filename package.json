@@ -1,8 +1,8 @@
 {
   "name": "dsh-plane-annot",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "private": false,
-  "description": "General-purpose, AI-readable 2D plane annotation board for DeepSeek Harness: background image underlay, regions/lines/points with descriptions, fixed base template + extensible templates, sub-region annotations, independent explicit timelines with notes, board references, per-annotation offset indicators, physical/graph arrow links with bend points, an arrow graph page, image context-menu right-sidebar preset creation, and portable .zip bundles with an agent reading guide.",
+  "description": "General-purpose, AI-readable 2D plane annotation board for DeepSeek Harness: background image underlay, regions/lines/points with descriptions, fixed base template + extensible templates, sub-region annotations, independent explicit timelines with notes, region-scoped internal references with hierarchical drill-down and external references, board references, per-annotation offset indicators, physical/graph arrow links with bend points, an arrow graph page, image context-menu right-sidebar preset creation, and portable .zip bundles with an agent reading guide.",
   "type": "module",
   "main": "./index.js",
   "exports": {

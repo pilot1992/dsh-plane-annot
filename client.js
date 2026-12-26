@@ -245,7 +245,7 @@ window.__ModuleLoader__.load({
       timelineDescPlaceholder: 'Timeline description (optional)',
       timelineDelete: 'Delete timeline',
       timelineDeleteConfirm: 'Delete this timeline? (annotations are kept)',
-      timelineRegionLink: 'Linked region (visual hint only)',
+      timelineRegionLink: 'Linked region (internal references only by default)',
       timelineRegionNone: 'No linked region',
       timelineRefsSection: 'Timeline references',
       timelineRefsNone: 'No timeline references this annotation yet',
@@ -326,6 +326,28 @@ window.__ModuleLoader__.load({
       imagePresetNoImage: 'No image data available',
       imagePresetIdRequired: 'Project id is required',
       imagePresetImageLoading: 'Loading image…',
+      timelineExternalMode: 'External reference',
+      timelineExternalModeHint: 'A timeline linked to a region can reference only annotations inside that region by default. Enable this to add non-descendant annotations as external references.',
+      timelineAddSelectedExternal: '+ Reference selected (external)',
+      timelineExternalRequired: 'The selected annotation is outside the timeline region; enable External reference to add a non-descendant annotation.',
+      timelineExternalTag: 'external',
+      timelineExternalHint: 'Outside this timeline region: can only be added as an external reference',
+      timelineExternalAdd: 'Add as external',
+      timelinePickInternal: 'Inside region (drill down)',
+      timelinePickExternal: 'External reference',
+      timelinePickPathLabel: 'Hierarchy:',
+      timelinePickUp: '↑ Up',
+      timelineInternalNone: 'No internal annotations at this level',
+      timelineNoExternalMatches: 'No matching external annotations',
+      timelineExternalSearchPlaceholder: 'Search external annotations (code / title / id)',
+      timelineReferenceThis: 'Reference',
+      timelineEnterChildren: 'Enter sub-level ▸ {n}',
+      timelineAlreadyReferenced: 'Referenced',
+      timelineRegionSelf: 'The linked region itself cannot be a timeline item',
+      timelineSelectChildren: 'Select child annotation…',
+      timelineChildrenHint: '{n} child annotations inside',
+      timelineExternalAdded: 'Added as external reference',
+      contextAddExternalTimeline: 'Add as external reference to timeline "{title}"',
       graphTitle: 'Arrow graph',
       graphSubtitle: 'Arrow connections between annotations, shown as a knowledge graph (force-directed)',
       graphProject: 'Board',
@@ -564,7 +586,7 @@ window.__ModuleLoader__.load({
       timelineDescPlaceholder: '时间轴说明（可选）',
       timelineDelete: '删除时间轴',
       timelineDeleteConfirm: '删除这条时间轴？（只删时间轴，不删被引用的标注）',
-      timelineRegionLink: '关联区域（仅视觉提示）',
+      timelineRegionLink: '关联区域（默认只能引用其内部标注）',
       timelineRegionNone: '不关联区域',
       timelineRefsSection: '时间轴引用',
       timelineRefsNone: '还没有时间轴引用这条标注',
@@ -645,6 +667,28 @@ window.__ModuleLoader__.load({
       imagePresetNoImage: '没有可用的图片数据',
       imagePresetIdRequired: '请填写项目 id',
       imagePresetImageLoading: '正在读取图片…',
+      timelineExternalMode: '外部引用',
+      timelineExternalModeHint: '关联区域的时间轴默认只能引用区域内部的标注；勾选后可以把区域外的非子级标注作为外部引用加入。',
+      timelineAddSelectedExternal: '＋ 作为外部引用引用所选',
+      timelineExternalRequired: '所选标注不在时间轴区域内部；非子级标注需要开启「外部引用」后才能加入。',
+      timelineExternalTag: '外部',
+      timelineExternalHint: '不在该时间轴关联区域内：只能作为外部引用加入',
+      timelineExternalAdd: '作为外部引用',
+      timelinePickInternal: '区域内部（逐层选择）',
+      timelinePickExternal: '外部引用',
+      timelinePickPathLabel: '层级选择：',
+      timelinePickUp: '↑ 返回上级',
+      timelineInternalNone: '这个层级没有内部标注了',
+      timelineNoExternalMatches: '没有匹配的区域外标注',
+      timelineExternalSearchPlaceholder: '搜索区域外标注（标识码 / 标题 / id）',
+      timelineReferenceThis: '引用',
+      timelineEnterChildren: '进入子级 ▸ {n}',
+      timelineAlreadyReferenced: '已引用',
+      timelineRegionSelf: '关联区域自身不能作为时间轴条目',
+      timelineSelectChildren: '选择子级标注…',
+      timelineChildrenHint: '内部还有 {n} 个子级标注',
+      timelineExternalAdded: '已作为外部引用加入',
+      contextAddExternalTimeline: '作为外部引用加入时间轴「{title}」',
       graphTitle: '箭头图谱',
       graphSubtitle: '用知识图谱（力导向）方式查看标注之间的箭头连接关系',
       graphProject: '标注板',
@@ -765,6 +809,7 @@ window.__ModuleLoader__.load({
             time: { start, duration },
             timelineNote: typeof it.note === 'string' ? it.note : '',
             timelineId: t.id,
+            external: it.external === true,
           })
         }
         timed.sort((a, b) => (a.start - b.start) || (b.duration - a.duration))
@@ -790,10 +835,80 @@ window.__ModuleLoader__.load({
             timelineId: t.id, title: t.title || '时间轴', itemId: it.id,
             start: Number(it.start) || 0, duration: Number(it.duration) > 0 ? Number(it.duration) : 3,
             note: typeof it.note === 'string' ? it.note : '',
+            external: it.external === true,
           })
         }
       }
       return refs
+    }
+
+    /** Internal hierarchy of a timeline region (mirror of host schema.timelineRegionHierarchy). */
+    function timelineHierarchyClient(board, regionId) {
+      const empty = { ok: false, errors: [], region: null, internalIds: new Set(), parentOf: new Map(), childrenOf: new Map(), byId: new Map() }
+      const anns = Array.isArray(board?.annotations) ? board.annotations : []
+      const byId = new Map(anns.map(a => [a.id, a]))
+      const region = byId.get(regionId)
+      if (!region) return { ...empty, errors: [`关联区域不存在：${regionId}`], byId }
+      if (!isAreaShape(region.shape)) return { ...empty, region, errors: [`regionId 只能指向矩形/椭圆/多边形区域形状：${regionId}`], byId }
+      const areaOf = (shape) => { try { return shapeAreaOf(shape) } catch { return Infinity } }
+      const inside = (container, ann) => {
+        if (!container || !ann || container.id === ann.id) return false
+        try {
+          const p = shapeAnchor(ann.shape)
+          return pointInShape(container.shape, p.x, p.y)
+        } catch { return false }
+      }
+      const internal = new Set()
+      let changed = true
+      while (changed) {
+        changed = false
+        for (const a of anns) {
+          if (a.id === regionId || internal.has(a.id)) continue
+          const hasParent = typeof a.parentId === 'string' && a.parentId !== '' && byId.has(a.parentId)
+          if (hasParent) {
+            if (a.parentId === regionId || internal.has(a.parentId)) {
+              internal.add(a.id)
+              changed = true
+            }
+            continue
+          }
+          const containers = [region, ...anns.filter(c => internal.has(c.id) && isAreaShape(c.shape))]
+          if (containers.some(c => inside(c, a))) {
+            internal.add(a.id)
+            changed = true
+          }
+        }
+      }
+      const parentOf = new Map()
+      for (const a of anns) {
+        if (!internal.has(a.id)) continue
+        const hasParent = typeof a.parentId === 'string' && a.parentId !== '' && byId.has(a.parentId) && (a.parentId === regionId || internal.has(a.parentId))
+        if (hasParent) {
+          parentOf.set(a.id, a.parentId)
+          continue
+        }
+        let best = region
+        let bestArea = areaOf(region.shape)
+        for (const c of anns) {
+          if (c.id === a.id || c.id === regionId) continue
+          if (!internal.has(c.id) || !isAreaShape(c.shape)) continue
+          if (!inside(c, a)) continue
+          const ar = areaOf(c.shape)
+          if (ar < bestArea || (ar === bestArea && c.id !== regionId && best.id === regionId)) {
+            best = c
+            bestArea = ar
+          }
+        }
+        parentOf.set(a.id, best.id)
+      }
+      const childrenOf = new Map()
+      for (const a of anns) {
+        if (!internal.has(a.id)) continue
+        const pid = parentOf.get(a.id) || regionId
+        if (!childrenOf.has(pid)) childrenOf.set(pid, [])
+        childrenOf.get(pid).push(a.id)
+      }
+      return { ok: true, errors: [], region, internalIds: internal, parentOf, childrenOf, byId }
     }
 
     function makeTimelineIdClient(board) {
@@ -1374,7 +1489,12 @@ window.__ModuleLoader__.load({
     .pan-timeline-item .pan-timeline-item-title { border:0; background:transparent; color:var(--dsw-alias-label-primary); font-size:11px; font-family:inherit; cursor:pointer; max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:left; padding:0; flex:none; }
     .pan-timeline-item .pan-timeline-item-title:hover { text-decoration:underline; }
     .pan-timeline-item input { height:22px; font-size:11px; }
-    .pan-link-picker { display:flex; flex-direction:column; gap:4px; }
+    .pan-tl-picker { margin:4px 8px 0; border:0.5px solid var(--dsw-alias-border-l1); border-radius:6px; padding:5px 6px; display:flex; flex-direction:column; gap:4px; }
+.pan-tl-picker-head { display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
+.pan-tl-picker-list { display:flex; flex-direction:column; gap:2px; max-height:130px; overflow:auto; }
+.pan-tl-picker-row { display:flex; align-items:center; gap:4px; min-height:24px; font-size:11px; }
+.pan-tl-picker-title { flex:1 1 auto; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pan-link-picker { display:flex; flex-direction:column; gap:4px; }
     .pan-link-picker-list { display:flex; flex-direction:column; gap:2px; max-height:150px; overflow:auto; border:0.5px solid var(--dsw-alias-border-l1); border-radius:6px; padding:3px; }
     .pan-link-picker-opt { display:flex; align-items:center; gap:5px; width:100%; padding:4px 6px; border:0; border-radius:4px; background:transparent; color:var(--dsw-alias-label-primary); font-size:11px; font-family:inherit; text-align:left; cursor:pointer; }
     .pan-link-picker-opt:hover, .pan-link-picker-opt.active { background:var(--dsw-alias-interactive-bg-hover); }
@@ -1495,6 +1615,9 @@ window.__ModuleLoader__.load({
         const [settingsOpen, setSettingsOpen] = useState(false)
         const [timelineId, setTimelineId] = useState('')
         const [timelineCollapsed, setTimelineCollapsed] = useState(false)
+        const [timelinePickPath, setTimelinePickPath] = useState([])
+        const [timelinePickQuery, setTimelinePickQuery] = useState('')
+        const [timelineExternalMode, setTimelineExternalMode] = useState(false)
         const [viewOnly, setViewOnly] = useState(false)
         const [contextMenu, setContextMenu] = useState(null)
         const [linkPick, setLinkPick] = useState(null)
@@ -1674,6 +1797,9 @@ window.__ModuleLoader__.load({
           setLinkDir('out')
           setScopeId('')
           setTimelineId('')
+          setTimelinePickPath([])
+          setTimelinePickQuery('')
+          setTimelineExternalMode(false)
           setViewOnly(false)
           setContextMenu(null)
           setLinkPick(null)
@@ -1993,21 +2119,36 @@ window.__ModuleLoader__.load({
           }, { undoable: true })
           setTimelineId(tl.id)
           setTimelineCollapsed(false)
+          setTimelinePickPath([])
+          setTimelinePickQuery('')
+          setTimelineExternalMode(false)
           toastNow(t('timelineCreated'))
           return tl.id
         }, [commitBoard, toastNow, t])
 
-        const addToTimeline = useCallback((tlId, annId) => {
+        const addToTimeline = useCallback((tlId, annId, external = false) => {
           const b = R.current.board
           const tl = (b?.timelines ?? []).find(x => x.id === tlId)
-          if (!tl) return false
+          if (!tl || !b?.annotations?.some(a => a.id === annId)) return false
+          if (tl.regionId === annId) { toastNow(t('timelineRegionSelf')); return false }
           if ((tl.items ?? []).some(it => it.annotationId === annId)) {
             setTimelineId(tlId)
             setTimelineCollapsed(false)
             return false
           }
+          // linked region: internal descendants default; non-internal requires explicit external reference
+          let isExternal = false
+          if (tl.regionId) {
+            const h = timelineHierarchyClient(b, tl.regionId)
+            const internal = h.ok && h.internalIds.has(annId)
+            if (!internal && external !== true) {
+              toastNow(t('timelineExternalRequired'))
+              return false
+            }
+            isExternal = !internal
+          }
           const endSec = (tl.items ?? []).reduce((m, it) => Math.max(m, Number(it.start) + Number(it.duration)), 0)
-          const item = { id: makeTimelineItemIdClient(tl), annotationId: annId, start: round2(endSec), duration: 3, note: '' }
+          const item = { id: makeTimelineItemIdClient(tl), annotationId: annId, start: round2(endSec), duration: 3, note: '', ...(isExternal ? { external: true } : {}) }
           commitBoard((bb) => {
             const tt = (bb.timelines ?? []).find(x => x.id === tlId)
             if (!tt) return
@@ -2017,7 +2158,7 @@ window.__ModuleLoader__.load({
           }, { undoable: true })
           setTimelineId(tlId)
           setTimelineCollapsed(false)
-          toastNow(t('timelineAdded'))
+          toastNow(isExternal ? t('timelineExternalAdded') : t('timelineAdded'))
           return true
         }, [commitBoard, toastNow, t])
 
@@ -2046,8 +2187,20 @@ window.__ModuleLoader__.load({
           commitBoard((bb) => {
             const tt = (bb.timelines ?? []).find(x => x.id === tlId)
             if (!tt) return
+            const regionTouched = Object.prototype.hasOwnProperty.call(patch, 'regionId')
             Object.assign(tt, patch)
             if (patch.regionId === '') delete tt.regionId
+            if (regionTouched) {
+              // region changed: auto classify existing items internal vs external under the new region
+              const rid = typeof tt.regionId === 'string' ? tt.regionId : ''
+              const h = rid !== '' ? timelineHierarchyClient(bb, rid) : null
+              tt.items = (Array.isArray(tt.items) ? tt.items : []).map(it => {
+                const c = { ...it }
+                if (rid !== '' && it.annotationId !== rid && h && h.ok && !h.internalIds.has(it.annotationId)) c.external = true
+                else delete c.external
+                return c
+              })
+            }
             tt.updatedAt = nowIso()
           }, { undoable: opts.undoable === true })
         }, [commitBoard])
@@ -2058,6 +2211,9 @@ window.__ModuleLoader__.load({
             bb.timelines = (bb.timelines ?? []).filter(x => x.id !== tlId)
           }, { undoable: true })
           setTimelineId('')
+          setTimelinePickPath([])
+          setTimelinePickQuery('')
+          setTimelineExternalMode(false)
           toastNow(t('timelineDeleted'))
         }, [commitBoard, toastNow, t])
 
@@ -4267,7 +4423,13 @@ window.__ModuleLoader__.load({
                       const activeTl = allTls.find(x => x.id === wantTlId) ?? allTls[0] ?? null
                       if (activeTl) {
                         const already = (activeTl.items ?? []).some(x => x.annotationId === ma.id)
-                        items.push(item('addTl', t('contextAddTimeline', { title: activeTl.title || '时间轴' }), () => addToTimeline(activeTl.id, ma.id), { disabled: already }))
+                        if (activeTl.regionId === ma.id) {
+                          items.push(item('addTl', t('timelineRegionSelf'), () => {}, { disabled: true }))
+                        } else {
+                          const hCtx = activeTl.regionId ? timelineHierarchyClient(R.current.board, activeTl.regionId) : null
+                          const internalCtx = !hCtx || !hCtx.ok || hCtx.internalIds.has(ma.id)
+                          items.push(item('addTl', internalCtx ? t('contextAddTimeline', { title: activeTl.title || '时间轴' }) : t('contextAddExternalTimeline', { title: activeTl.title || '时间轴' }), () => addToTimeline(activeTl.id, ma.id, !internalCtx), { disabled: already }))
+                        }
                       } else {
                         items.push(item('newTl', t('contextNewTimeline'), () => createTimeline(ma.id)))
                       }
@@ -4330,6 +4492,14 @@ window.__ModuleLoader__.load({
                 for (let sv = 0; sv <= span + 0.001; sv += step) ticks.push(sv)
                 const pct = (sec) => `${Math.max(0, Math.min(100, (sec / span) * 100))}%`
                 const areaAnns = board.annotations.filter(a => isAreaShape(a.shape))
+                const hier = tObj?.regionId ? timelineHierarchyClient(board, tObj.regionId) : null
+                const internalSet = hier && hier.ok ? hier.internalIds : null
+                const selAnnId = selectedAnn ? selectedAnn.id : ''
+                const selIsRegion = selAnnId !== '' && tObj?.regionId === selAnnId
+                const selIsInternal = internalSet ? internalSet.has(selAnnId) : true
+                const selAlready = selAnnId !== '' && view.timed.some(x => x.id === selAnnId)
+                const selNeedsExternal = !!(internalSet && selAnnId !== '' && !selIsInternal)
+                const canAddSelected = selAnnId !== '' && !selAlready && !selIsRegion && (!selNeedsExternal || timelineExternalMode)
                 return h('div', { className: 'pan-timeline' },
                   h('div', { className: 'pan-timeline-head' },
                     h('span', { className: 'pan-sec-title', style: { margin: 0 } }, t('timelinePanel')),
@@ -4338,17 +4508,29 @@ window.__ModuleLoader__.load({
                       if (rid === '__new__') { createTimeline(selectedAnn ? selectedAnn.id : ''); return }
                       setTimelineId(rid)
                       setTimelineCollapsed(false)
+                      setTimelinePickPath([])
+                      setTimelinePickQuery('')
+                      setTimelineExternalMode(false)
                     } },
                       views.map(v => h('option', { key: v.id, value: v.id }, `⏱ ${v.title}（${v.count}）`)),
                       h('option', { value: '__new__' }, t('timelineNew')),
                     ),
                     h('input', { className: 'pan-input', style: { height: '24px', width: '130px', fontSize: '11px' }, placeholder: t('timelineTitlePlaceholder'), value: tObj?.title ?? view.title, onFocus: () => pushUndoPoint(), onChange: (e) => updateTimelineMeta(view.id, { title: e.target.value }) }),
                     h('input', { className: 'pan-input', style: { height: '24px', width: '170px', fontSize: '11px' }, placeholder: t('timelineDescPlaceholder'), value: tObj?.description ?? '', onFocus: () => pushUndoPoint(), onChange: (e) => updateTimelineMeta(view.id, { description: e.target.value }) }),
-                    h('select', { className: 'pan-select', style: { height: '24px', fontSize: '11px', maxWidth: '170px', width: 'auto' }, title: t('timelineRegionLink'), value: tObj?.regionId ?? '', onChange: (e) => updateTimelineMeta(view.id, { regionId: e.target.value === '' ? '' : e.target.value }, { undoable: true }) },
+                    h('select', { className: 'pan-select', style: { height: '24px', fontSize: '11px', maxWidth: '190px', width: 'auto' }, title: t('timelineRegionLink'), value: tObj?.regionId ?? '', onChange: (e) => {
+                      updateTimelineMeta(view.id, { regionId: e.target.value === '' ? '' : e.target.value }, { undoable: true })
+                      setTimelinePickPath([])
+                      setTimelinePickQuery('')
+                      setTimelineExternalMode(false)
+                    } },
                       h('option', { value: '' }, t('timelineRegionNone')),
-                      areaAnns.map(a => h('option', { key: a.id, value: a.id }, `${a.title || a.category}（#${annotationCode(a)}）`)),
+                      areaAnns.filter(a => a.id === tObj?.regionId || !view.timed.some(x => x.id === a.id)).map(a => h('option', { key: a.id, value: a.id }, `${a.title || a.category}（#${annotationCode(a)}）`)),
                     ),
-                    h('button', { className: 'pan-btn', style: { height: '24px', padding: '0 8px', fontSize: '11px' }, disabled: !selectedAnn || view.timed.some(x => x.id === selectedAnn.id), title: t('timelineAddSelectedHint'), onClick: () => { if (selectedAnn) addToTimeline(view.id, selectedAnn.id) } }, t('timelineAddSelected')),
+                    h('button', { className: 'pan-btn', style: { height: '24px', padding: '0 8px', fontSize: '11px' }, disabled: !canAddSelected, title: selAnnId === '' ? t('timelineAddSelectedHint') : (selIsRegion ? t('timelineRegionSelf') : (selNeedsExternal && !timelineExternalMode ? t('timelineExternalRequired') : t('timelineAddSelectedHint'))), onClick: () => { if (canAddSelected) addToTimeline(view.id, selAnnId, selNeedsExternal) } }, selNeedsExternal && timelineExternalMode ? t('timelineAddSelectedExternal') : t('timelineAddSelected')),
+                    tObj?.regionId ? h('label', { className: 'pan-row', style: { fontSize: '11px', color: timelineExternalMode ? '#ffd166' : 'var(--dsw-alias-label-secondary)' }, title: t('timelineExternalModeHint') },
+                      h('input', { type: 'checkbox', checked: timelineExternalMode, onChange: (e) => { setTimelineExternalMode(e.target.checked); setTimelinePickQuery('') } }),
+                      t('timelineExternalMode'),
+                    ) : null,
                     h('span', { className: 'pan-hint' }, t('timelineTotal', { n: fmtT(view.end) })),
                     h('button', { className: 'pan-btn', style: { height: '24px', padding: '0 8px', fontSize: '11px' }, title: t('timelineAutoHint'), onClick: () => autoScheduleTimeline(view) }, t('timelineAuto')),
                     h('button', { className: 'pan-btn danger', style: { height: '24px', padding: '0 8px', fontSize: '11px' }, onClick: () => deleteTimeline(view.id) }, t('timelineDelete')),
@@ -4367,21 +4549,79 @@ window.__ModuleLoader__.load({
                         const isSel = ann.id === selectedId
                         return h('div', {
                           key: ann.itemId, className: `pan-bar${isSel ? ' active' : ''}`,
-                          title: `${ann.title} · ${timeSpanText({ start: ann.start, duration: ann.duration })}${ann.timelineNote ? ` · ${ann.timelineNote}` : ''} · ${t('timelineDragHint')}`,
+                          title: `${ann.external ? `[${t('timelineExternalTag')}] ` : ''}${ann.title} · ${timeSpanText({ start: ann.start, duration: ann.duration })}${ann.timelineNote ? ` · ${ann.timelineNote}` : ''} · ${t('timelineDragHint')}`,
                           style: { left: `${left}%`, width: `${width}%`, background: ann.color || '#64b5f6' },
                           onPointerDown: (e) => startTimelineDrag(e, view, span, ann.itemId, 'move'),
                         },
-                          h('span', { className: 'pan-bar-label' }, `${ann.title || ann.category}${ann.timelineNote ? ` · ${ann.timelineNote}` : ''}`),
+                          h('span', { className: 'pan-bar-label' }, `${ann.external ? '↗ ' : ''}${ann.title || ann.category}${ann.timelineNote ? ` · ${ann.timelineNote}` : ''}`),
                           h('span', { className: 'pan-bar-handle', onPointerDown: (e) => startTimelineDrag(e, view, span, ann.itemId, 'resize') }),
                         )
                       }),
                       view.timed.length === 0 ? h('span', { className: 'pan-timeline-empty-hint' }, t('timelineNoItems')) : null,
                     ),
+                    hier && hier.ok ? (() => {
+                      const validPath = timelinePickPath.filter(id => hier.byId.has(id) && hier.internalIds.has(id))
+                      let curContainer = validPath.length > 0 ? validPath[validPath.length - 1] : tObj.regionId
+                      if (!hier.childrenOf.has(curContainer) && curContainer !== tObj.regionId) curContainer = tObj.regionId
+                      const children = hier.childrenOf.get(curContainer) ?? []
+                      const q = timelinePickQuery.trim().toLowerCase().replace(/^#/, '')
+                      const extCandidates = board.annotations.filter(a => a.id !== tObj.regionId && !hier.internalIds.has(a.id) && (q === '' || [a.title ?? '', a.id, annotationCode(a), a.category].join(' ').toLowerCase().includes(q)))
+                      return h('div', { className: 'pan-tl-picker' },
+                        h('div', { className: 'pan-tl-picker-head' },
+                          h('span', { className: 'pan-hint' }, t('timelinePickPathLabel')),
+                          h('button', { type: 'button', className: 'pan-btn', style: { height: '22px', padding: '0 6px', fontSize: '11px' }, onClick: () => { setTimelinePickPath([]); setTimelinePickQuery('') } }, `⌂ ${hier.region.title || hier.region.id}`),
+                          validPath.map((id, idx) => {
+                            const a = hier.byId.get(id)
+                            return h('span', { key: id, style: { display: 'inline-flex', alignItems: 'center', gap: '3px' } },
+                              h('span', { className: 'pan-hint' }, '›'),
+                              h('button', { type: 'button', className: 'pan-btn', style: { height: '22px', padding: '0 6px', fontSize: '11px' }, onClick: () => { setTimelinePickPath(validPath.slice(0, idx + 1)); setTimelinePickQuery('') } }, a?.title || id),
+                            )
+                          }),
+                          validPath.length > 0 ? h('button', { type: 'button', className: 'pan-btn', style: { height: '22px', padding: '0 6px', fontSize: '11px' }, onClick: () => { setTimelinePickPath(validPath.slice(0, -1)); setTimelinePickQuery('') } }, t('timelinePickUp')) : null,
+                          h('div', { className: 'pan-spacer' }),
+                          h('button', { type: 'button', className: `pan-btn${!timelineExternalMode ? ' active' : ''}`, style: { height: '22px', padding: '0 8px', fontSize: '11px' }, onClick: () => { setTimelineExternalMode(false); setTimelinePickQuery('') } }, t('timelinePickInternal')),
+                          h('button', { type: 'button', className: `pan-btn${timelineExternalMode ? ' active' : ''}`, style: { height: '22px', padding: '0 8px', fontSize: '11px' }, title: t('timelineExternalModeHint'), onClick: () => { setTimelineExternalMode(true); setTimelinePickQuery('') } }, t('timelinePickExternal')),
+                        ),
+                        timelineExternalMode
+                          ? h('div', { style: { display: 'flex', flexDirection: 'column', gap: '4px' } },
+                              h('input', { className: 'pan-input', placeholder: t('timelineExternalSearchPlaceholder'), value: timelinePickQuery, onChange: (e) => setTimelinePickQuery(e.target.value) }),
+                              h('div', { className: 'pan-tl-picker-list' },
+                                extCandidates.length === 0
+                                  ? h('span', { className: 'pan-hint' }, t('timelineNoExternalMatches'))
+                                  : extCandidates.slice(0, 80).map(a => {
+                                      const added = view.timed.some(x => x.id === a.id)
+                                      return h('div', { key: a.id, className: 'pan-tl-picker-row' },
+                                        h('span', { className: 'pan-code' }, `#${annotationCode(a)}`),
+                                        h('span', { className: 'pan-tl-picker-title' }, `${a.title || a.category} · ${a.category}`),
+                                        h('button', { type: 'button', className: 'pan-btn', style: { height: '22px', padding: '0 6px', fontSize: '11px' }, disabled: added, onClick: () => addToTimeline(view.id, a.id, true) }, added ? t('timelineAlreadyReferenced') : t('timelineExternalAdd')),
+                                      )
+                                    })
+                              ),
+                            )
+                          : h('div', { className: 'pan-tl-picker-list' },
+                              children.length === 0
+                                ? h('span', { className: 'pan-hint' }, t('timelineInternalNone'))
+                                : children.map(id => {
+                                    const a = hier.byId.get(id)
+                                    if (!a) return null
+                                    const sub = hier.childrenOf.get(id) ?? []
+                                    const added = view.timed.some(x => x.id === id)
+                                    return h('div', { key: id, className: 'pan-tl-picker-row' },
+                                      h('span', { className: 'pan-code' }, `#${annotationCode(a)}`),
+                                      h('span', { className: 'pan-tl-picker-title' }, `${a.title || a.category} · ${a.shape?.kind || a.type || ''}`),
+                                      h('button', { type: 'button', className: 'pan-btn', style: { height: '22px', padding: '0 6px', fontSize: '11px' }, disabled: added, onClick: () => addToTimeline(view.id, id, false) }, added ? t('timelineAlreadyReferenced') : t('timelineReferenceThis')),
+                                      sub.length > 0 ? h('button', { type: 'button', className: 'pan-btn', style: { height: '22px', padding: '0 6px', fontSize: '11px' }, onClick: () => { setTimelinePickPath([...validPath, id]); setTimelinePickQuery('') } }, t('timelineEnterChildren', { n: sub.length })) : null,
+                                    )
+                                  })
+                            ),
+                      )
+                    })() : null,
                     view.timed.length > 0 ? h('div', { className: 'pan-timeline-items' },
                       h('div', { className: 'pan-hint', style: { marginBottom: '2px' } }, t('timelineItemsTitle', { n: view.timed.length })),
                       view.timed.map(ann => h('div', { key: ann.itemId, className: 'pan-timeline-item' },
                         h('span', { style: { width: '8px', height: '8px', borderRadius: '50%', background: ann.color || '#64b5f6', flex: 'none' } }),
                         h('button', { className: 'pan-timeline-item-title', title: `${ann.title}（${ann.id}）`, onClick: () => { if (R.current.viewOnly) return; revealAnnotation(ann.id); setTool('select') } }, `${ann.title || ann.category} #${annotationCode(ann)}`),
+                        ann.external ? h('span', { className: 'pan-chip', style: { padding: '0 4px', color: '#ffd166' }, title: t('timelineExternalModeHint') }, t('timelineExternalTag')) : null,
                         h(NumInput, { value: ann.start, step: 0.5, onFocus: () => pushUndoPoint(), onChange: (v) => updateTimelineItemField(view.id, ann.itemId, { start: Math.max(0, Number(v) || 0) }) }),
                         h(NumInput, { value: ann.duration, step: 0.5, onFocus: () => pushUndoPoint(), onChange: (v) => updateTimelineItemField(view.id, ann.itemId, { duration: Math.max(0.1, Number(v) || 3) }) }),
                         h('input', { className: 'pan-input', style: { flex: '1 1 auto', minWidth: '80px' }, placeholder: t('timelineNotePlaceholder'), value: ann.timelineNote ?? '', onFocus: () => pushUndoPoint(), onChange: (e) => updateTimelineItemField(view.id, ann.itemId, { note: e.target.value }) }),
@@ -4547,15 +4787,29 @@ window.__ModuleLoader__.load({
                   return h('div', { style: { display: 'flex', flexDirection: 'column', gap: '5px' } },
                     tls.map(tl => {
                       const it = (tl.items ?? []).find(x => x.annotationId === selectedAnn.id)
+                      const tlH = tl.regionId ? timelineHierarchyClient(board, tl.regionId) : null
+                      const isRegionSelf = tl.regionId === selectedAnn.id
+                      const isInternal = !tlH || !tlH.ok || tlH.internalIds.has(selectedAnn.id)
+                      const kidsInRegion = tlH && tlH.ok ? (tlH.childrenOf.get(selectedAnn.id) ?? []) : []
                       if (!it) {
-                        return h('div', { key: tl.id, className: 'pan-row' },
-                          h('span', { style: { fontSize: '11px', flex: '1 1 auto', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, `⏱ ${tl.title || '时间轴'}`),
-                          h('button', { className: 'pan-btn', style: { height: '22px', padding: '0 6px', fontSize: '11px' }, onClick: () => addToTimeline(tl.id, selectedAnn.id) }, t('timelineAddToTimeline')),
+                        return h('div', { key: tl.id, style: { display: 'flex', flexDirection: 'column', gap: '3px' } },
+                          h('div', { className: 'pan-row' },
+                            h('span', { style: { fontSize: '11px', flex: '1 1 auto', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, `⏱ ${tl.title || '时间轴'}${tl.regionId ? ' · 区域' : ''}`),
+                            isRegionSelf
+                              ? h('span', { className: 'pan-hint' }, t('timelineRegionSelf'))
+                              : h('button', { className: 'pan-btn', style: { height: '22px', padding: '0 6px', fontSize: '11px', ...(!isInternal ? { color: '#ffd166', borderColor: 'rgba(255,209,102,0.5)' } : {}) }, title: !isInternal ? t('timelineExternalHint') : '', onClick: () => addToTimeline(tl.id, selectedAnn.id, !isInternal) }, !isInternal ? t('timelineExternalAdd') : t('timelineAddToTimeline')),
+                          ),
+                          kidsInRegion.length > 0 ? h('div', { className: 'pan-row' },
+                            h('span', { className: 'pan-hint', style: { flex: '1 1 auto' } }, t('timelineChildrenHint', { n: kidsInRegion.length })),
+                            h('button', { className: 'pan-btn', style: { height: '22px', padding: '0 6px', fontSize: '11px' }, onClick: () => { setTimelineId(tl.id); setTimelinePickPath([selectedAnn.id]); setTimelinePickQuery(''); setTimelineExternalMode(false); setTimelineCollapsed(false) } }, t('timelineSelectChildren')),
+                          ) : null,
                         )
                       }
+                      const hExt = it.external === true
                       return h('div', { key: tl.id, style: { border: '0.5px solid var(--dsw-alias-border-l1)', borderRadius: '6px', padding: '5px', display: 'flex', flexDirection: 'column', gap: '4px' } },
                         h('div', { className: 'pan-row' },
                           h('span', { style: { fontSize: '11px', flex: '1 1 auto' } }, `⏱ ${tl.title || '时间轴'}`),
+                          hExt ? h('span', { className: 'pan-chip', style: { padding: '0 4px', color: '#ffd166' }, title: t('timelineExternalModeHint') }, t('timelineExternalTag')) : null,
                           h('button', { className: 'pan-btn', style: { height: '22px', padding: '0 6px', fontSize: '11px' }, onClick: () => removeFromTimeline(tl.id, it.id) }, t('timelineRemoveRef')),
                         ),
                         h('div', { className: 'pan-grid2' },
